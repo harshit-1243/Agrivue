@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { addDays } from '../engine/water.js';
 import { loadWeather, offlineWeather, todayIso } from '../engine/weather.js';
-import { farmPlan, dailyTasks, supplyDay } from '../engine/plan.js';
+import { farmPlan, rotaPlan, dailyTasks, supplyDay, windowMinutes } from '../engine/plan.js';
 import { simulateFeeder } from '../engine/feeder.js';
 const KEY = 'agrivue.farm.v2';
 export function sampleFarm(today) {
@@ -27,10 +27,10 @@ export function useFarm() {
   useEffect(() => { const t = setInterval(() => setClock(new Date()), 30000); return () => clearInterval(t); }, []);
   useEffect(() => { let on = true; setLoading(true); loadWeather(farm).then((w) => { if (on) { setWeather(w); setLoading(false); } }); return () => { on = false; }; }, [farm.lat, farm.lon]); // eslint-disable-line
   const hhmm = clock.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' }), nowMin = +hhmm.slice(0, 2) * 60 + +hhmm.slice(3);
-  const feederStart = useMemo(() => { const [h, m] = farm.supply.from.split(':').map(Number); return simulateFeeder({ from: h * 60 + m, to: h * 60 + m + 480 }).farms[0].start * 15 + h * 60 + m; }, [farm.supply]);
+  const turns = useMemo(() => { const [h, m] = farm.supply.from.split(':').map(Number); return simulateFeeder({ from: h * 60 + m, to: h * 60 + m + windowMinutes(farm.supply) }).farms[0].turns; }, [farm.supply]);
   const opDay = supplyDay(farm.supply, today, nowMin).day, doneRun = farm.done[`run-${opDay}`];
   const quarter = Math.floor(nowMin / 15) * 15;
-  const plan = useMemo(() => farmPlan(farm, weather, today, farm.joinFeeder ? feederStart : 0, quarter), [farm, weather, today, feederStart, quarter]);
+  const plan = useMemo(() => (farm.joinFeeder ? rotaPlan(farm, weather, today, quarter, turns) : farmPlan(farm, weather, today, null, quarter)), [farm, weather, today, turns, quarter]);
   const tasks = useMemo(() => dailyTasks(farm, plan, weather, today, Math.floor(nowMin / 60), farm.scans), [farm, plan, weather, today, nowMin]);
   const update = useCallback((p) => setFarm((f) => ({ ...f, ...(typeof p === 'function' ? p(f) : p) })), []);
   const setField = useCallback((id, p) => setFarm((f) => ({ ...f, sample: false, fields: f.fields.map((x) => (x.id === id ? { ...x, ...p } : x)) })), []);
@@ -42,5 +42,5 @@ export function useFarm() {
   }), done: { ...f.done, [`run-${opDay}`]: { field: run.field.id, litres, minutes, undo: { job: run.field.job || null, log: run.field.log || [] } } } })); }, [opDay, plan.flow]);
   const undoRun = useCallback(() => setFarm((f) => { const k = `run-${opDay}`, d = f.done[k]; if (!d) return f; const done = { ...f.done }; delete done[k]; return { ...f, done, fields: f.fields.map((x) => (x.id === d.field && d.undo ? { ...x, ...d.undo } : x)) }; }), [opDay]);
   const reset = useCallback(() => setFarm(sampleFarm(today)), [today]);
-  return { farm, update, setField, weather, loading, today, nowMin, hhmm, plan, tasks, logRun, undoRun, doneRun, reset, feederStart };
+  return { farm, update, setField, weather, loading, today, nowMin, hhmm, plan, tasks, logRun, undoRun, doneRun, reset, turns };
 }

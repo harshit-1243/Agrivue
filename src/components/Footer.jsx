@@ -27,8 +27,8 @@ export default function Footer({ onNavigate }) {
   ];
 
   const impactHighlights = [
-    '36% less water than heavy flooding (simulated)',
-    '24% lower feeder peak (simulated)',
+    '21% less water than heavy flooding, on 5 real winters',
+    '27% lower feeder peak (simulated)',
     'Leaf checker: 62% right on field photos, 95% on clean ones',
     'Next: a field trial with real farmers',
   ];

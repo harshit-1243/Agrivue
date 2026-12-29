@@ -1,6 +1,7 @@
 // Question answering grounded in the live farm plan. Works offline; understands English, Hindi, Marathi and Hinglish.
 import { CROPS } from './crops.js';
-import { say, cropName, stageName, dur, num } from './say.js';
+import { say, cropName, stageName, dur, num, weekdayName } from './say.js';
+import { fmt } from './pump.js';
 import { cropLength } from './water.js';
 import { sprayWindow } from './weather.js';
 import { sowingOptions } from './suit.js';
@@ -26,7 +27,7 @@ export function detectLang(text, fallback) {
 export function answer(text, { plan, weather, today, nowT, lang }) {
   const t = text.toLowerCase(), l = detectLang(text, lang);
   const cropId = Object.keys(ALIAS).find((c) => has(t, ALIAS[c]));
-  const f = plan.fields.find((x) => x.field.crop === cropId) || (cropId ? null : plan.run || plan.fields[0]);
+  const f = plan.fields.find((x) => x.field.crop === cropId) || (cropId ? null : plan.run || (plan.offTurn && plan.queue[0]) || plan.fields[0]);
   const intent = Object.keys(WORDS).find((k) => has(t, WORDS[k])) || (cropId && f ? 'water' : 'unknown');
   const name = cropName(cropId || f?.field.crop || 'wheat', l);
   const waterLine = (x) => say('water', l, { crop: cropName(x.field.crop, l), pct: Math.round(x.wetness * 100), due: x.action === 'irrigate' ? 0 : x.dueIn });
@@ -39,6 +40,7 @@ export function answer(text, { plan, weather, today, nowT, lang }) {
     const r = plan.run;
     if (cropId && !f) out = { en: `You have no ${name} field in your farm yet. Add it in the Fields tab and I can plan its water.`, hi: `आपके खेत में अभी ${name} नहीं है। खेत टैब में जोड़ें, फिर मैं पानी की योजना बना सकता हूं।`, mr: `तुमच्या शेतात अजून ${name} नाही. शेत टॅबमध्ये जोडा, मग मी पाण्याचे नियोजन करू शकतो.` }[l];
     else if (r && (!cropId || r.field.id === f.field.id)) out = `${say('run', l, { crop: cropName(r.field.crop, l), time: dur(r.slot.minutes, l), from: r.slot.from, to: r.slot.to, tomorrow: r.tomorrow })} ${waterLine(r)}`;
+    else if (plan.offTurn && f.action === 'irrigate') out = `${say('offTurn', l, { crop: cropName(f.field.crop, l), day: weekdayName(plan.offTurn.date, l), from: fmt(plan.offTurn.start) })}`;
     else out = waterLine(f);
   } else if (intent === 'yellow') out = say('yellow', l, { crop: name, wet: f?.wetness > 0.85 });
   else if (intent === 'rain') {

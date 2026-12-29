@@ -16,7 +16,7 @@ export const fmt = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:$
 // Pick the start time inside the supply window that loses least water to wind and heat,
 // avoids darkness and keeps clear of the evening grid peak. hourly = [{h, et0, wind, sun}]
 export function bestSlot(window, minutes, hourly = [], notBefore = 0) {
-  const a0 = toMin(window.from), b = toMin(window.to) + (toMin(window.to) <= a0 ? 1440 : 0);
+  const num = typeof window.from === 'number', a0 = num ? window.from : toMin(window.from), b = num ? window.to : toMin(window.to) + (toMin(window.to) <= a0 ? 1440 : 0); // numbers: minutes since midnight
   const a = Math.max(a0, notBefore), run = Math.min(minutes, b - a);
   if (b - a < 15) return null;
   const at = (m) => hourly.find((x) => x.h === Math.floor(m / 60) % 24) || { et0: 0.2, wind: 8, sun: 0 };

@@ -13,16 +13,16 @@ export default function ImpactSection() {
       "tag": "On the farm",
       "highlights": [
         {
-          "title": "36% less water",
+          "title": "21% less water",
           "subtitle": "Wheat, black soil, against six 10 cm floodings",
-          "description": "Same field and same weather, with only the timing and amount changed. In 8 of 10 simulated seasons the saving was between 25% and 49%, with no loss in expected yield.",
+          "description": "Same field and same recorded weather, with only the timing and amount changed. Across five real winters at Wardha the saving was 18% to 39%. Expected yield was 98%, against 99% with the usual habit.",
           "badge": "Simulated",
           "badgeColor": "bg-amber-100 text-amber-900 border-amber-300"
         },
         {
-          "title": "No gain for careful farmers",
+          "title": "Protects the harvest when a farmer under-waters",
           "subtitle": "Against five 7.5 cm floodings",
-          "description": "A farmer who already waters lightly saves almost nothing from scheduling alone. Moving to drip saves about 32% for that farmer.",
+          "description": "This habit gave wheat too little water in the same five winters. AgriVue used 27% more water and lifted expected yield from 83% to 98%. With drip it did that with 16% less water.",
           "badge": "Simulated",
           "badgeColor": "bg-amber-100 text-amber-900 border-amber-300"
         },
@@ -49,14 +49,14 @@ export default function ImpactSection() {
       "tag": "On the feeder",
       "highlights": [
         {
-          "title": "24% lower peak",
-          "subtitle": "60 pumps, all taking part, 30% shorter runs",
-          "description": "Peak load falls from 228 kW to 174 kW. With 30 in 100 farmers taking part it falls by about 12%.",
+          "title": "27% lower peak",
+          "subtitle": "60 pumps, all taking part, 20% shorter runs",
+          "description": "Peak load falls from 228 kW to 167 kW. With 60 in 100 farmers taking part it falls by 19%, and with 30 in 100 by 8%.",
           "badge": "Simulated",
           "badgeColor": "bg-amber-100 text-amber-900 border-amber-300"
         },
         {
-          "title": "60 motors down to 5",
+          "title": "60 motors down to 8",
           "subtitle": "Most starts in any 15 minutes",
           "description": "Spreading the starts avoids the surge when every auto-starter switches on together.",
           "badge": "Simulated",
@@ -64,7 +64,7 @@ export default function ImpactSection() {
         },
         {
           "title": "Less free power wasted",
-          "subtitle": "About 265 units saved per hectare of wheat, 18 m well",
+          "subtitle": "About 153 units saved per hectare of wheat, 18 m well",
           "description": "Farm power up to 7.5 HP is free in Maharashtra, so this saving goes to the state and the grid, not to the farmer’s bill.",
           "badge": "Simulated",
           "badgeColor": "bg-amber-100 text-amber-900 border-amber-300"
@@ -85,9 +85,9 @@ export default function ImpactSection() {
       "tag": "In the village",
       "highlights": [
         {
-          "title": "2.1 million litres a hectare",
+          "title": "12.5 lakh litres a hectare",
           "subtitle": "Left in the ground each wheat season",
-          "description": "The difference between 600 mm and 385 mm of pumping, for a farmer who floods heavily.",
+          "description": "The difference between 600 mm and 475 mm of pumping, for a farmer who floods heavily. Middle result of five real winters.",
           "badge": "Simulated",
           "badgeColor": "bg-amber-100 text-amber-900 border-amber-300"
         },
@@ -183,11 +183,12 @@ export default function ImpactSection() {
         <div className="relative z-10 w-full mt-6 mb-10 pixel-box-white-stepped">
           <div className="pixel-box-inner !bg-black p-6 sm:p-8 md:p-10 text-left" style={{ backgroundColor: '#000000' }}>
             <p className="font-neris text-base sm:text-lg md:text-xl text-stone-100 leading-relaxed font-normal text-left">
-              <strong className="text-white font-bold">Small decisions, big savings.</strong>{' '}
-              On a single farm, skipping just one unnecessary hour of pumping per irrigation day saves about{' '}
-              <span className="text-sky-400 font-bold">370 kWh</span> of electricity a season from a typical 5 HP pump, along with the water it would have wasted. Across{' '}
-              <span className="text-sky-400 font-bold">1 lakh farmers</span>, that adds up to roughly{' '}
-              <span className="text-sky-400 font-bold">37 GWh</span> every season, easing the load on DISCOMs and slowing the drain on groundwater. Timely sowing protects yields that can drop by up to{' '}
+              <strong className="text-white font-bold">Small decisions add up.</strong>{' '}
+              In our season test, a farmer who floods wheat heavily saves about{' '}
+              <span className="text-sky-400 font-bold">12.5 lakh litres</span> of water and{' '}
+              <span className="text-sky-400 font-bold">153 units</span> of electricity on every hectare. On{' '}
+              <span className="text-sky-400 font-bold">1 lakh hectares</span> like that, it would come to about{' '}
+              <span className="text-sky-400 font-bold">15 GWh</span> a season. Timely sowing protects yields that can drop by up to{' '}
               <span className="text-sky-400 font-bold">51 kg per hectare</span> for every day of delay, and early pest detection catches problems before they spread across the field. After harvest, smarter storage and selling help farmers hold on to more of the{' '}
               <span className="text-sky-400 font-bold">₹1.53 lakh crore</span> India loses to post-harvest losses every year.
             </p>

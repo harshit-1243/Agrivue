@@ -22,6 +22,7 @@ export default function Proof({ s }) {
   const rows = real && real.map(({ year, days }) => ({ year, u: runSeason({ crop: 'wheat', soil: 'clay', method: 'flood', mode: 'usual', days, usual: PRACTICE[practice] }), a: runSeason({ crop: 'wheat', soil: 'clay', method, mode: 'agrivue', days }) }));
   const per = (m) => (10000 / flowLph(farm.pump, m)) * farm.pump.hp * KW_PER_HP, usualUnits = per('flood'), ourUnits = per(method);
   const saved = rows ? med(rows.map((x) => 100 * (1 - x.a.gross / x.u.gross))) : r.savedPct.median, kwh = rows ? med(rows.map((x) => x.u.gross * usualUnits - x.a.gross * ourUnits)) : r.kwhSaved.median;
+  const yu = rows ? med(rows.map((x) => x.u.yieldPct)) : r.yieldUsual.median, ya = rows ? med(rows.map((x) => x.a.yieldPct)) : r.yieldAgri.median;
   const M = leaf?.metrics;
   return (
     <div className="space-y-4">
@@ -32,7 +33,7 @@ export default function Proof({ s }) {
           <Bars unit=" mm" rows={[{ label: 'Usual habit', value: rows ? med(rows.map((x) => x.u.gross)) : r.usualMm.median, color: USUAL_C, note: `${rows ? med(rows.map((x) => x.u.count)) : r.countUsual.median} waterings a season` }, { label: 'AgriVue', value: rows ? med(rows.map((x) => x.a.gross)) : r.agriMm.median, color: AGRI_C, note: `${rows ? med(rows.map((x) => x.a.count)) : r.countAgri.median} waterings a season` }]} />
           <p className="text-sm text-[#dfe6d8] mt-4">{rows ? `Median of ${rows.length} real winters at ${farm.place.split(',')[0]}.` : `Median of ${r.seasons} seasons generated from India Meteorological Department averages for Nagpur. In 8 of 10 seasons the change was between ${Math.round(r.savedPct.low)}% and ${Math.round(r.savedPct.high)}%.`} Expected yield: {Math.round(rows ? med(rows.map((x) => x.u.yieldPct)) : r.yieldUsual.median)}% of the maximum with the usual habit, {Math.round(rows ? med(rows.map((x) => x.a.yieldPct)) : r.yieldAgri.median)}% with AgriVue.</p>
           {kwh < 0 && saved >= 5 && <p className="text-sm mt-2">Sprinklers and drip lines need pressure, so each litre takes more power. From a shallow well that can cancel the energy saved.</p>}
-          {saved < 5 && <p className="text-sm mt-2">A farmer who already waters carefully gains little from scheduling alone. Changing to drip or sprinkler is what helps then.</p>}
+          {saved < 5 && <p className="text-sm mt-2">{yu < ya - 4 ? `This habit gives the crop too little water in most winters. AgriVue spends more water here to protect the harvest.` : 'A farmer who already waters carefully gains little from scheduling alone.'}</p>}
         </Panel>
         <Panel title="Five real winters">
           <p className="text-[15px] mb-3">The same test on the recorded weather of the last five wheat seasons at your place.</p>

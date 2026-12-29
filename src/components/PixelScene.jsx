@@ -534,7 +534,7 @@ export default function PixelScene({ onScrollDown, onGetStarted }) {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="font-neris font-bold text-sm sm:text-base md:text-lg text-[#09150d] tracking-tight leading-snug">
-                  36% less water
+                  21% less water
                 </div>
                 <div className="font-neris font-semibold text-xs sm:text-[13px] md:text-sm text-[#142819] leading-snug mt-0.5 ">
                   than heavy flooding (simulated)
@@ -556,7 +556,7 @@ export default function PixelScene({ onScrollDown, onGetStarted }) {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="font-neris font-bold text-sm sm:text-base md:text-lg text-[#09150d] tracking-tight leading-snug">
-                  24% lower peak
+                  27% lower peak
                 </div>
                 <div className="font-neris font-semibold text-xs sm:text-[13px] md:text-sm text-[#142819] leading-snug mt-0.5 ">
                   on the feeder (simulated)

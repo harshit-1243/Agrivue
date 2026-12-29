@@ -17,14 +17,19 @@ const P = {
     mr: (o) => `${o.tomorrow ? 'उद्या ' : ''}${o.crop} पिकाला ${o.from} ते ${o.to} पर्यंत, ${o.time} पंप चालवा.`,
   },
   section: {
-    en: (o) => `This waters part ${o.a} of ${o.b} of the field. Do the next part ${o.tomorrow ? 'the day after' : 'tomorrow'}.`,
-    hi: (o) => `इससे खेत के ${o.b} में से भाग ${o.a} को पानी मिलेगा। अगला भाग ${o.tomorrow ? 'उसके अगले दिन' : 'कल'} करें।`,
-    mr: (o) => `यामुळे शेताच्या ${o.b} पैकी भाग ${o.a} ला पाणी मिळेल. पुढचा भाग ${o.tomorrow ? 'त्यानंतरच्या दिवशी' : 'उद्या'} करा.`,
+    en: (o) => `This waters part ${o.a} of ${o.b} of the field. Do the next part ${o.next ? `on ${o.next}, your next turn` : o.tomorrow ? 'the day after' : 'tomorrow'}.`,
+    hi: (o) => `इससे खेत के ${o.b} में से भाग ${o.a} को पानी मिलेगा। अगला भाग ${o.next ? `${o.next} को अपनी अगली बारी में` : o.tomorrow ? 'उसके अगले दिन' : 'कल'} करें।`,
+    mr: (o) => `यामुळे शेताच्या ${o.b} पैकी भाग ${o.a} ला पाणी मिळेल. पुढचा भाग ${o.next ? `${o.next} रोजी पुढच्या पाळीत` : o.tomorrow ? 'त्यानंतरच्या दिवशी' : 'उद्या'} करा.`,
   },
   none: {
     en: (o) => (o.days == null ? 'Keep the pump off today. No field needs water this week.' : `Keep the pump off today. The next watering is due in about ${o.days} day${o.days === 1 ? '' : 's'}, for your ${o.crop}.`),
     hi: (o) => (o.days == null ? 'आज पंप बंद रखें। इस हफ्ते किसी खेत को पानी नहीं चाहिए।' : `आज पंप बंद रखें। अगली सिंचाई लगभग ${o.days} दिन बाद ${o.crop} के लिए है।`),
     mr: (o) => (o.days == null ? 'आज पंप बंद ठेवा. या आठवड्यात कोणत्याही शेताला पाणी नको.' : `आज पंप बंद ठेवा. पुढचे पाणी सुमारे ${o.days} दिवसांनी ${o.crop} पिकाला द्यायचे आहे.`),
+  },
+  offTurn: {
+    en: (o) => `Your pump's next turn is on ${o.day} from ${o.from}. Water your ${o.crop} then.`,
+    hi: (o) => `आपके पंप की अगली बारी ${o.day} को ${o.from} से है। तब ${o.crop} को पानी दें।`,
+    mr: (o) => `तुमच्या पंपाची पुढची पाळी ${o.day} रोजी ${o.from} पासून आहे. तेव्हा ${o.crop} पिकाला पाणी द्या.`,
   },
   rainHold: {
     en: (o) => `Wait before watering your ${o.crop}. About ${o.mm} mm of rain is likely in the next 3 days.`,
@@ -94,9 +99,10 @@ const UI = {
   Today: ['आज', 'आज'], Fields: ['खेत', 'शेत'], Leaf: ['पत्ती', 'पान'], Ask: ['पूछें', 'विचारा'], 'Village power': ['गांव की बिजली', 'गावाची वीज'], Store: ['भंडार', 'साठवण'], Results: ['नतीजे', 'निकाल'], More: ['और', 'आणखी'],
   Undo: ['वापस लें', 'मागे घ्या'], Save: ['सहेजें', 'जतन करा'], Cancel: ['रद्द करें', 'रद्द करा'], 'How long did it run?': ['पंप कितनी देर चला?', 'पंप किती वेळ चालला?'],
   Listen: ['सुनें', 'ऐका'], 'I ran the pump': ['मैंने पंप चलाया', 'मी पंप चालवला'], 'I already ran it today': ['आज चला चुका हूं', 'आज चालवून झाला'], 'To do today': ['आज के काम', 'आजची कामे'], 'Your fields': ['आपके खेत', 'तुमची शेते'],
-  'Watering today': ['आज सिंचाई', 'आज पाणी'], 'Next in the queue for the pump': ['पंप के लिए अगला नंबर', 'पंपासाठी पुढचा क्रमांक'], 'No water needed this week': ['इस हफ्ते पानी नहीं चाहिए', 'या आठवड्यात पाणी नको'],
+  'Watering today': ['आज सिंचाई', 'आज पाणी'], 'Next in the queue for the pump': ['पंप के लिए अगला नंबर', 'पंपासाठी पुढचा क्रमांक'], 'Waiting for its turn': ['बारी का इंतजार', 'पाळीची वाट'], 'No water needed this week': ['इस हफ्ते पानी नहीं चाहिए', 'या आठवड्यात पाणी नको'],
 };
 export const ui = (t, l) => (l === 'en' ? t : UI[t]?.[l === 'hi' ? 0 : 1] || t);
 export const amount = (litres, units, l) => ({ en: `That is ${litres} litres and ${units} units of electricity.`, hi: `यानी ${litres} लीटर पानी और ${units} यूनिट बिजली।`, mr: `म्हणजे ${litres} लिटर पाणी आणि ${units} युनिट वीज.` })[l];
-export const dayDone = (more, l) => ({ en: `Watering is done for today. ${more ? 'Do the next part tomorrow.' : 'The field is covered.'}`, hi: `आज की सिंचाई पूरी हुई। ${more ? 'अगला भाग कल करें।' : 'पूरे खेत को पानी मिल गया।'}`, mr: `आजचे पाणी देऊन झाले. ${more ? 'पुढचा भाग उद्या करा.' : 'पूर्ण शेताला पाणी मिळाले.'}` })[l];
+export const weekdayName = (date, l) => new Date(`${date}T00:00Z`).toLocaleDateString({ en: 'en-IN', hi: 'hi-IN', mr: 'mr-IN' }[l], { weekday: 'long', timeZone: 'UTC' });
+export const dayDone = (more, l, next) => ({ en: `Watering is done for today. ${more ? (next ? `Do the next part on ${next}, your next turn.` : 'Do the next part tomorrow.') : 'The field is covered.'}`, hi: `आज की सिंचाई पूरी हुई। ${more ? (next ? `अगला भाग ${next} को अपनी अगली बारी में करें।` : 'अगला भाग कल करें।') : 'पूरे खेत को पानी मिल गया।'}`, mr: `आजचे पाणी देऊन झाले. ${more ? (next ? `पुढचा भाग ${next} रोजी पुढच्या पाळीत करा.` : 'पुढचा भाग उद्या करा.') : 'पूर्ण शेताला पाणी मिळाले.'}` })[l];
 export const dueIn = (d, l) => ({ en: `Water due in ${d} day${d === 1 ? '' : 's'}`, hi: `${d} दिन में पानी देना है`, mr: `${d} दिवसांत पाणी द्यायचे आहे` })[l];
