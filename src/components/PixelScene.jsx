@@ -1,6 +1,7 @@
+import { VIDEO_URL } from '../links.js';
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 
-export default function PixelScene({ onScrollDown }) {
+export default function PixelScene({ onScrollDown, onGetStarted }) {
   const containerRef = useRef(null);
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
   const [touchPan, setTouchPan] = useState(0); // Horizontal pan offset for mobile (-1 to 1)
@@ -255,7 +256,7 @@ export default function PixelScene({ onScrollDown }) {
 
           {/* 4. MAIN PIXEL-ART PANORAMA IMAGE */}
           <img 
-            src="/panorama.png" 
+            src="panorama.png" 
             alt="Pixel-Art Indian Countryside Panorama"
             className="w-full h-full object-cover object-bottom select-none pointer-events-none"
             style={{
@@ -433,7 +434,7 @@ export default function PixelScene({ onScrollDown }) {
           {/* A. TITLE LOGO (Toned down ~10–15%) */}
           <div className="animate-title-float flex justify-center">
             <img 
-              src="/pixel-title-logo.png" 
+              src="pixel-title-logo.png" 
               alt="Agrivue Title Logo" 
               className="w-[195px] xs:w-[240px] sm:w-[310px] md:w-[380px] lg:w-[430px] max-w-[85vw] h-auto object-contain filter drop-shadow-[0_8px_24px_rgba(0,0,0,0.3)] select-none pointer-events-none"
               style={{ imageRendering: 'pixelated' }}
@@ -462,7 +463,9 @@ export default function PixelScene({ onScrollDown }) {
             {/* 1. Yellow CTA: Get Started */}
             <button 
               onClick={() => {
-                if (onScrollDown) {
+                if (onGetStarted) {
+                  onGetStarted();
+                } else if (onScrollDown) {
                   onScrollDown();
                 } else {
                   const el = document.getElementById('problem');
@@ -482,10 +485,10 @@ export default function PixelScene({ onScrollDown }) {
               </div>
             </button>
 
-            {/* 2. Dark Green CTA: Watch Video */}
-            <button 
+            {/* 2. Watch Video, shown once src/links.js has a link */}
+            {VIDEO_URL && <button 
               onClick={() => {
-                alert('Agrivue demo walkthrough coming soon!');
+                window.open(VIDEO_URL, '_blank', 'noopener');
               }}
               className="pixel-btn-dark cursor-pointer group"
               aria-label="Watch Video"
@@ -509,7 +512,7 @@ export default function PixelScene({ onScrollDown }) {
                   />
                 </svg>
               </div>
-            </button>
+            </button>}
           </div>
         </div>
       </div>
@@ -523,7 +526,7 @@ export default function PixelScene({ onScrollDown }) {
             <div className="pixel-box-inner bg-[#FCF2DF] flex items-center gap-2.5 sm:gap-3.5 px-3 sm:px-4 py-1.5 sm:py-2">
               <div className="shrink-0 w-8 h-8 sm:w-10 sm:h-10 md:w-11 md:h-11 flex items-center justify-center">
                 <img 
-                  src="/logos/water-drop.png" 
+                  src="logos/water-drop.png" 
                   alt="Water Usage Icon" 
                   className="w-full h-full object-contain mix-blend-multiply select-none pointer-events-none"
                   style={{ imageRendering: 'pixelated' }}
@@ -531,10 +534,10 @@ export default function PixelScene({ onScrollDown }) {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="font-neris font-bold text-sm sm:text-base md:text-lg text-[#09150d] tracking-tight leading-snug">
-                  30-40%
+                  36% less water
                 </div>
-                <div className="font-neris font-semibold text-xs sm:text-[13px] md:text-sm text-[#142819] leading-snug mt-0.5 truncate">
-                  Less Water Usage
+                <div className="font-neris font-semibold text-xs sm:text-[13px] md:text-sm text-[#142819] leading-snug mt-0.5 ">
+                  than heavy flooding (simulated)
                 </div>
               </div>
             </div>
@@ -545,7 +548,7 @@ export default function PixelScene({ onScrollDown }) {
             <div className="pixel-box-inner bg-[#FCF2DF] flex items-center gap-2.5 sm:gap-3.5 px-3 sm:px-4 py-1.5 sm:py-2">
               <div className="shrink-0 w-8 h-8 sm:w-10 sm:h-10 md:w-11 md:h-11 flex items-center justify-center">
                 <img 
-                  src="/logos/lightning.png" 
+                  src="logos/lightning.png" 
                   alt="Energy Costs Icon" 
                   className="w-full h-full object-contain mix-blend-multiply select-none pointer-events-none"
                   style={{ imageRendering: 'pixelated' }}
@@ -553,10 +556,10 @@ export default function PixelScene({ onScrollDown }) {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="font-neris font-bold text-sm sm:text-base md:text-lg text-[#09150d] tracking-tight leading-snug">
-                  20-30%
+                  24% lower peak
                 </div>
-                <div className="font-neris font-semibold text-xs sm:text-[13px] md:text-sm text-[#142819] leading-snug mt-0.5 truncate">
-                  Lower Energy Costs
+                <div className="font-neris font-semibold text-xs sm:text-[13px] md:text-sm text-[#142819] leading-snug mt-0.5 ">
+                  on the feeder (simulated)
                 </div>
               </div>
             </div>
@@ -567,7 +570,7 @@ export default function PixelScene({ onScrollDown }) {
             <div className="pixel-box-inner bg-[#FCF2DF] flex items-center gap-2.5 sm:gap-3.5 px-3 sm:px-4 py-1.5 sm:py-2">
               <div className="shrink-0 w-8 h-8 sm:w-10 sm:h-10 md:w-11 md:h-11 flex items-center justify-center">
                 <img 
-                  src="/logos/leaf.png" 
+                  src="logos/leaf.png" 
                   alt="Higher Yields Icon" 
                   className="w-full h-full object-contain mix-blend-multiply select-none pointer-events-none"
                   style={{ imageRendering: 'pixelated' }}
@@ -575,10 +578,10 @@ export default function PixelScene({ onScrollDown }) {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="font-neris font-bold text-sm sm:text-base md:text-lg text-[#09150d] tracking-tight leading-snug">
-                  Higher Yields
+                  Leaf checker
                 </div>
-                <div className="font-neris font-semibold text-xs sm:text-[13px] md:text-sm text-[#142819] leading-snug mt-0.5 truncate">
-                  Healthier Crops
+                <div className="font-neris font-semibold text-xs sm:text-[13px] md:text-sm text-[#142819] leading-snug mt-0.5 ">
+                  for maize and tomato
                 </div>
               </div>
             </div>
@@ -589,7 +592,7 @@ export default function PixelScene({ onScrollDown }) {
             <div className="pixel-box-inner bg-[#FCF2DF] flex items-center gap-2.5 sm:gap-3.5 px-3 sm:px-4 py-1.5 sm:py-2">
               <div className="shrink-0 w-8 h-8 sm:w-10 sm:h-10 md:w-11 md:h-11 flex items-center justify-center">
                 <img 
-                  src="/logos/bar-chart.png" 
+                  src="logos/bar-chart.png" 
                   alt="Lower Losses Icon" 
                   className="w-full h-full object-contain mix-blend-multiply select-none pointer-events-none"
                   style={{ imageRendering: 'pixelated' }}
@@ -597,10 +600,10 @@ export default function PixelScene({ onScrollDown }) {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="font-neris font-bold text-sm sm:text-base md:text-lg text-[#09150d] tracking-tight leading-snug">
-                  Lower Losses
+                  3 languages
                 </div>
-                <div className="font-neris font-semibold text-xs sm:text-[13px] md:text-sm text-[#142819] leading-snug mt-0.5 truncate">
-                  Better Incomes
+                <div className="font-neris font-semibold text-xs sm:text-[13px] md:text-sm text-[#142819] leading-snug mt-0.5 ">
+                  English, Hindi, Marathi
                 </div>
               </div>
             </div>

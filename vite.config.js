@@ -4,5 +4,6 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: './', // works on Vercel, Netlify, GitHub Pages or any sub-folder
   plugins: [react(), tailwindcss()],
 })

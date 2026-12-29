@@ -1,0 +1,137 @@
+{
+ "classes": [
+  "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+  "Corn_(maize)___Common_rust_",
+  "Corn_(maize)___Northern_Leaf_Blight",
+  "Corn_(maize)___healthy",
+  "Tomato___Bacterial_spot",
+  "Tomato___Early_blight",
+  "Tomato___Late_blight",
+  "Tomato___Leaf_Mold",
+  "Tomato___Septoria_leaf_spot",
+  "Tomato___Spider_mites Two-spotted_spider_mite",
+  "Tomato___Target_Spot",
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+  "Tomato___Tomato_mosaic_virus",
+  "Tomato___healthy",
+  "other"
+ ],
+ "temperature": 1.15,
+ "minConfidence": 0.6,
+ "metrics": {
+  "lab": {
+   "n": 1110,
+   "acc": 0.9468468468468468,
+   "top3": 0.9990990990990991,
+   "answered": 0.8963963963963963,
+   "accWhenAnswered": 0.9758793969849247,
+   "wrongCropFlag": 0.0,
+   "notLeaf": 0.006306306306306306,
+   "wrongCrop": 0.0
+  },
+  "field": {
+   "n": 326,
+   "acc": 0.6196319018404908,
+   "top3": 0.901840490797546,
+   "answered": 0.558282208588957,
+   "accWhenAnswered": 0.7637362637362637,
+   "wrongCropFlag": 0.0,
+   "notLeaf": 0.1441717791411043,
+   "wrongCrop": 0.0
+  },
+  "fieldMaize": {
+   "n": 120,
+   "acc": 0.7083333333333334,
+   "top3": 1.0,
+   "answered": 0.85,
+   "accWhenAnswered": 0.7352941176470589,
+   "wrongCropFlag": 0.0
+  },
+  "fieldTomato": {
+   "n": 206,
+   "acc": 0.5679611650485437,
+   "top3": 0.8446601941747572,
+   "answered": 0.3883495145631068,
+   "accWhenAnswered": 0.8,
+   "wrongCropFlag": 0.0
+  },
+  "labMaize": {
+   "n": 320,
+   "acc": 0.934375,
+   "top3": 1.0,
+   "answered": 0.959375,
+   "accWhenAnswered": 0.9511400651465798,
+   "wrongCropFlag": 0.0
+  },
+  "labTomato": {
+   "n": 790,
+   "acc": 0.9518987341772152,
+   "top3": 0.9987341772151899,
+   "answered": 0.8708860759493671,
+   "accWhenAnswered": 0.9869186046511628,
+   "wrongCropFlag": 0.0
+  },
+  "otherPlantsRejected": 0.8903061224489796
+ },
+ "fieldRecall": {
+  "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": [
+   0.28,
+   18
+  ],
+  "Corn_(maize)___Common_rust_": [
+   0.76,
+   41
+  ],
+  "Corn_(maize)___Northern_Leaf_Blight": [
+   0.8,
+   61
+  ],
+  "Corn_(maize)___healthy": [
+   null,
+   0
+  ],
+  "Tomato___Bacterial_spot": [
+   0.37,
+   35
+  ],
+  "Tomato___Early_blight": [
+   0.45,
+   20
+  ],
+  "Tomato___Late_blight": [
+   0.87,
+   30
+  ],
+  "Tomato___Leaf_Mold": [
+   0.4,
+   25
+  ],
+  "Tomato___Septoria_leaf_spot": [
+   0.63,
+   41
+  ],
+  "Tomato___Spider_mites Two-spotted_spider_mite": [
+   1.0,
+   1
+  ],
+  "Tomato___Target_Spot": [
+   null,
+   0
+  ],
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus": [
+   0.79,
+   19
+  ],
+  "Tomato___Tomato_mosaic_virus": [
+   0.22,
+   18
+  ],
+  "Tomato___healthy": [
+   0.76,
+   17
+  ]
+ },
+ "trainedOn": "PlantVillage (CC BY-SA 3.0) and PlantDoc (CC BY 4.0)",
+ "trainPhotos": 5535,
+ "minAny": 0.25
+}

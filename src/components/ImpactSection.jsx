@@ -6,154 +6,147 @@ export default function ImpactSection() {
 
 
   const lenses = {
-    farmers: {
-      id: 'farmers',
-      title: 'For Farmers & Households',
-      subtitle: 'Real economic security, peaceful nights, and healthy crop harvests',
-      tag: 'Household Economics',
-      highlights: [
+    "farmers": {
+      "id": "farmers",
+      "title": "For farmers and their families",
+      "subtitle": "Fewer pump hours, fewer night walks, earlier warnings",
+      "tag": "On the farm",
+      "highlights": [
         {
-          title: '₹42,000+ Extra Profit Per Season',
-          subtitle: 'From input savings & Grade-A harvest',
-          description:
-            'By eliminating unnecessary fertilizer washes, reducing pump motor repairs, and timing the harvest precisely at 100% grain fill, farmers take home record market rates at the mandi.',
-          badge: '+35% Net Profit',
-          badgeColor: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+          "title": "36% less water",
+          "subtitle": "Wheat, black soil, against six 10 cm floodings",
+          "description": "Same field and same weather, with only the timing and amount changed. In 8 of 10 simulated seasons the saving was between 25% and 49%, with no loss in expected yield.",
+          "badge": "Simulated",
+          "badgeColor": "bg-amber-100 text-amber-900 border-amber-300"
         },
         {
-          title: 'Zero Burnt Motors & Rewinds',
-          subtitle: 'Saved ₹25,000/year in repair costs',
-          description:
-            'Frequent voltage fluctuations and running dry borewells used to burn Ramesh’s 7.5 HP motor 3 times every season. Automated dry-run cutoffs keep motors running trouble-free.',
-          badge: '100% Motor Protection',
-          badgeColor: 'bg-amber-100 text-amber-900 border-amber-300',
+          "title": "No gain for careful farmers",
+          "subtitle": "Against five 7.5 cm floodings",
+          "description": "A farmer who already waters lightly saves almost nothing from scheduling alone. Moving to drip saves about 32% for that farmer.",
+          "badge": "Simulated",
+          "badgeColor": "bg-amber-100 text-amber-900 border-amber-300"
         },
         {
-          title: 'End of 2:30 AM Midnight Pumping',
-          subtitle: 'Daylight solar & feeder scheduling',
-          description:
-            'No more trekking across snake-prone fields in pitch darkness at 2:30 AM. Pumping runs during safe daylight hours synchronized with the local agricultural power feeder.',
-          badge: 'Safe Daylight Farming',
-          badgeColor: 'bg-sky-100 text-sky-900 border-sky-300',
+          "title": "Pump time in daylight",
+          "subtitle": "Whenever the feeder has a day supply",
+          "description": "The plan picks the calmest, coolest part of the supply hours and warns when the only supply is at night.",
+          "badge": "Working in the app",
+          "badgeColor": "bg-emerald-100 text-emerald-900 border-emerald-300"
         },
         {
-          title: 'Early 48-Hour Disease Shield',
-          subtitle: '32% reduction in pesticide expense',
-          description:
-            'Catching fungal rust spots when only 11% of outer leaves are affected allows light organic treatment before infection spreads across the entire field.',
-          badge: 'Targeted Protection',
-          badgeColor: 'bg-rose-100 text-rose-900 border-rose-300',
-        },
-      ],
+          "title": "Leaf problems named early",
+          "subtitle": "62% right on field photos, 95% on clean ones",
+          "description": "Covers 3 maize and 9 tomato problems. The right answer is in its top three for 90% of field photos, and it says so when it is not sure.",
+          "badge": "Tested",
+          "badgeColor": "bg-emerald-100 text-emerald-900 border-emerald-300"
+        }
+      ]
     },
-    discoms: {
-      id: 'discoms',
-      title: 'For State Power Utilities (DISCOMs)',
-      subtitle: 'Lower subsidy losses, balanced rural feeders, and grid reliability',
-      tag: 'Power Grid Infrastructure',
-      highlights: [
+    "discoms": {
+      "id": "discoms",
+      "title": "For electricity companies",
+      "subtitle": "The same supply hours, a flatter load",
+      "tag": "On the feeder",
+      "highlights": [
         {
-          title: '28% Peak Load Flattening',
-          subtitle: 'Automated feeder dispatch',
-          description:
-            'Instead of all village pumps starting at the exact second the night feeder turns on, Agrivue staggers pump demand dynamically, smoothing the grid load curve.',
-          badge: '-28% Peak Surge',
-          badgeColor: 'bg-purple-100 text-purple-900 border-purple-300',
+          "title": "24% lower peak",
+          "subtitle": "60 pumps, all taking part, 30% shorter runs",
+          "description": "Peak load falls from 228 kW to 174 kW. With 30 in 100 farmers taking part it falls by about 12%.",
+          "badge": "Simulated",
+          "badgeColor": "bg-amber-100 text-amber-900 border-amber-300"
         },
         {
-          title: '65% Reduction in Transformer Failures',
-          subtitle: 'Preventing DTR burnouts',
-          description:
-            'Rural Distribution Transformers (DTRs) frequently explode under unmanaged inductive motor load. Thermal cutoffs and staged pump start times preserve expensive equipment.',
-          badge: '65% Fewer Burnouts',
-          badgeColor: 'bg-amber-100 text-amber-900 border-amber-300',
+          "title": "60 motors down to 5",
+          "subtitle": "Most starts in any 15 minutes",
+          "description": "Spreading the starts avoids the surge when every auto-starter switches on together.",
+          "badge": "Simulated",
+          "badgeColor": "bg-amber-100 text-amber-900 border-amber-300"
         },
         {
-          title: 'Subsidy Burden Relief',
-          subtitle: 'Curtailing unmetered electricity waste',
-          description:
-            'Agricultural power is heavily subsidized by state governments. Cutting wasted pumping hours directly lowers DISCOM commercial losses and state exchequer liability.',
-          badge: 'Fiscal Preservation',
-          badgeColor: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+          "title": "Less free power wasted",
+          "subtitle": "About 265 units saved per hectare of wheat, 18 m well",
+          "description": "Farm power up to 7.5 HP is free in Maharashtra, so this saving goes to the state and the grid, not to the farmer’s bill.",
+          "badge": "Simulated",
+          "badgeColor": "bg-amber-100 text-amber-900 border-amber-300"
         },
         {
-          title: 'Solar Feeder Synchronization',
-          subtitle: 'Greening rural agricultural demand',
-          description:
-            'Synchronizes water pump operations with peak daytime solar production from local rural PM-KUSUM feeder plants, maximizing renewable energy utilization.',
-          badge: 'Solar Power Synced',
-          badgeColor: 'bg-sky-100 text-sky-900 border-sky-300',
-        },
-      ],
+          "title": "Fits daytime solar feeders",
+          "subtitle": "Built for MSKVY supply hours",
+          "description": "On a solar feeder the start times can follow the sun, so more pumping runs on local solar.",
+          "badge": "Simulated",
+          "badgeColor": "bg-amber-100 text-amber-900 border-amber-300"
+        }
+      ]
     },
-    ecology: {
-      id: 'ecology',
-      title: 'For Groundwater & Climate',
-      subtitle: 'Preserving village aquifers and rebuilding resilient soil ecology',
-      tag: 'Ecological Regeneration',
-      highlights: [
+    "ecology": {
+      "id": "ecology",
+      "title": "For groundwater and climate",
+      "subtitle": "Water left in the well for the next farmer",
+      "tag": "In the village",
+      "highlights": [
         {
-          title: '18.4 Million Litres / Village',
-          subtitle: 'Groundwater table stabilization',
-          description:
-            'Replacing 6-hour blind flood irrigation with root-depth precision prevents aquifer collapse. Over two crop cycles, local monitoring wells recorded a 2.4-meter water table rebound.',
-          badge: 'Aquifer Rebound',
-          badgeColor: 'bg-sky-100 text-sky-900 border-sky-300',
+          "title": "2.1 million litres a hectare",
+          "subtitle": "Left in the ground each wheat season",
+          "description": "The difference between 600 mm and 385 mm of pumping, for a farmer who floods heavily.",
+          "badge": "Simulated",
+          "badgeColor": "bg-amber-100 text-amber-900 border-amber-300"
         },
         {
-          title: '1.2 Tonnes CO2e Avoided / Hectare',
-          subtitle: 'Slashing thermal power generation draw',
-          description:
-            'Every hour an electric pump motor is turned off on a well-hydrated field directly reduces coal combustion at regional thermal power stations feeding the state grid.',
-          badge: 'Decarbonized Pumping',
-          badgeColor: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+          "title": "Fertiliser stays at the roots",
+          "subtitle": "Less water draining past them",
+          "description": "Water beyond what the soil can hold carries nitrogen down with it. The plan stops at what the root zone can store.",
+          "badge": "By design",
+          "badgeColor": "bg-sky-100 text-sky-900 border-sky-300"
         },
         {
-          title: 'Healthy Soil Microbiology',
-          subtitle: 'No root suffocating or fertilizer runoff',
-          description:
-            'Over-irrigation creates waterlogged root zones that drown beneficial mycorrhizae and wash expensive nitrogen into waterways. Soil retains vital aerobic aeration.',
-          badge: 'Active Soil Health',
-          badgeColor: 'bg-amber-100 text-amber-900 border-amber-300',
+          "title": "No new hardware",
+          "subtitle": "Only a phone",
+          "description": "No sensors, no drones and no meter to install, so nothing extra to make, power or throw away.",
+          "badge": "By design",
+          "badgeColor": "bg-sky-100 text-sky-900 border-sky-300"
         },
         {
-          title: 'Climate Resilience',
-          subtitle: 'Surviving erratic monsoon dry spells',
-          description:
-            'Crops with healthy, deep root systems and tailored sowing windows show 3x greater drought tolerance during extended breaks in the summer monsoon.',
-          badge: 'Drought Buffer',
-          badgeColor: 'bg-purple-100 text-purple-900 border-purple-300',
-        },
-      ],
-    },
+          "title": "Next: a real trial",
+          "subtitle": "One district, one season",
+          "description": "Pump hours and yield measured on real fields will replace these simulated numbers.",
+          "badge": "Planned",
+          "badgeColor": "bg-purple-100 text-purple-900 border-purple-300"
+        }
+      ]
+    }
   };
 
   const comparisons = [
     {
-      factor: 'Sowing Timing',
-      before: '7-day hesitation, losing 51 kg/ha yield every single day',
-      after: 'Live moisture window signal: sowed on Day 1 for maximum vegetative vigor',
+      "factor": "When to water",
+      "before": "By habit, or when the surface looks dry",
+      "after": "When the roots have used up their easy water"
     },
     {
-      factor: 'Water Usage',
-      before: 'Flood field 6 hours until ankle-deep (95,000 L / cycle wasted)',
-      after: 'Exact root replenishment: 2 hrs 45 mins (38,500 L / cycle saves 59%)',
+      "factor": "How long to pump",
+      "before": "Until the field is full, or the power goes",
+      "after": "A set number of hours, split into daily parts"
     },
     {
-      factor: 'Night Routine',
-      before: 'Wake up 2:30 AM, dangerous dark walk to pump starter switch',
-      after: 'Peaceful full night sleep; daylight watering scheduled at 10:45 AM',
+      "factor": "Rain on the way",
+      "before": "Pump first, then it rains",
+      "after": "Holds back when enough rain is likely"
     },
     {
-      factor: 'Pest & Blight',
-      before: 'Detected late after entire acre turns yellow; heavy chemical spray',
-      after: 'Early leaf scan detects rust at 11% outer foliage; light organic cure',
+      "factor": "Pump starts",
+      "before": "Every motor in the village at once",
+      "after": "A turn for each pump"
     },
     {
-      factor: 'Harvest & Mandi Sale',
-      before: 'Cut too early/late; discounted -₹400/quintal for high moisture',
-      after: 'Harvested on Best Day (Nov 14) at 100% peak weight; top market price',
+      "factor": "Sick leaves",
+      "before": "Noticed when the field turns yellow",
+      "after": "One leaf photo a week"
     },
+    {
+      "factor": "After harvest",
+      "before": "Sell the same day, at any price",
+      "after": "Compare with the cost of waiting"
+    }
   ];
 
   return (
@@ -176,7 +169,7 @@ export default function ImpactSection() {
         <div className="pixel-box-stepped max-w-fit mb-4">
           <div className="pixel-box-inner bg-[#FCF2DF] px-4 py-1 flex items-center justify-center">
             <span className="font-neris font-bold text-xs sm:text-sm text-stone-900 tracking-wider uppercase select-none">
-              Measured Results & Field Outcomes
+              What our tests show
             </span>
           </div>
         </div>
@@ -207,9 +200,9 @@ export default function ImpactSection() {
           {/* Tab Navigation Buttons */}
           <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3 mb-6">
             {[
-              { id: 'farmers', label: '1. For Farmers (Ramesh’s Pocket)', icon: '/logos/bar-chart.png' },
-              { id: 'discoms', label: '2. For State DISCOMs & Power Grid', icon: '/logos/lightning.png' },
-              { id: 'ecology', label: '3. For Groundwater & Environment', icon: '/logos/water-drop.png' },
+              { id: 'farmers', label: 'For farmers', icon: 'logos/bar-chart.png' },
+              { id: 'discoms', label: 'For electricity companies', icon: 'logos/lightning.png' },
+              { id: 'ecology', label: 'For groundwater', icon: 'logos/water-drop.png' },
             ].map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -252,7 +245,7 @@ export default function ImpactSection() {
                   </p>
                 </div>
                 <span className="self-start sm:self-center font-neris font-black text-xs bg-[#1b7a43] text-white px-3 py-1 rounded-md border border-[#12532d] shadow-xs shrink-0">
-                  Verified In Field Trials
+                  Not yet field tested
                 </span>
               </div>
 
@@ -291,10 +284,10 @@ export default function ImpactSection() {
         <div className="w-full mt-14">
           <div className="text-left mb-6">
             <span className="font-neris font-black text-xs text-emerald-400 uppercase tracking-widest block">
-              Transformation Breakdown
+              Side by side
             </span>
             <h3 className="font-neris font-black text-2xl sm:text-3xl text-[#FCF2DF] mt-1">
-              Traditional Farming vs. The Agrivue Method
+              Usual habit and AgriVue
             </h3>
           </div>
 
@@ -304,13 +297,13 @@ export default function ImpactSection() {
                 <thead>
                   <tr className="border-b-2 border-[#121c15]">
                     <th className="font-neris font-black text-xs sm:text-sm text-stone-900 pb-3 uppercase tracking-wide w-1/4">
-                      Farm Operation
+                      Decision
                     </th>
                     <th className="font-neris font-black text-xs sm:text-sm text-rose-900 pb-3 uppercase tracking-wide w-3/8">
-                      Traditional Guesswork (Ramesh Before)
+                      Usual habit
                     </th>
                     <th className="font-neris font-black text-xs sm:text-sm text-emerald-950 pb-3 uppercase tracking-wide w-3/8">
-                      With Agrivue (Ramesh Today)
+                      With AgriVue
                     </th>
                   </tr>
                 </thead>

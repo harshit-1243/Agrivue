@@ -8,143 +8,137 @@ export default function FeaturesSection() {
   // 6 Core Platform Features with User's Row-Wise Images
   const features = [
     {
-      id: 'crop-analysis',
-      stepNum: '01',
-      code: 'FEAT-01',
-      title: 'Crop Selection, Location & Climate Suitability',
-      subtitle: 'Comprehensive Suitability Report from GPS, Soil Physics & 14-Day Weather',
-      stat: '94% Suitability',
-      statSub: 'Multi-Factor Farm Fit Score',
-      image: '/features/row-1.png',
-      icon: '/icons/pixel-weather.png',
-      stageIcon: '/icons/pixel-weather.png',
-      badge: 'Feature 01 • Crop Analysis',
-      badgeColor: 'bg-emerald-100 text-emerald-950 border-emerald-300',
-      description:
-        'Combines crop variety selection with hyper-local farm GPS coordinates, topsoil vertisol characteristics, and 14-day weather forecasts to generate an overall crop suitability report before a single seed is sown.',
-      specs: [
-        'Synthesizes micro-climate, rainfall probability, and soil drainage',
-        'Analyzes root-zone depth and moisture-holding capacity for chosen crops',
-        'Evaluates seed varieties to guarantee prime germination and yield viability',
+      "id": "crop-analysis",
+      "stepNum": "01",
+      "code": "",
+      "title": "What to sow, and when",
+      "subtitle": "Sowing time, temperature and water need, checked against your own pump",
+      "stat": "7 crops",
+      "statSub": "Checked for Vidarbha",
+      "image": "features/app-fields.jpg",
+      "icon": "icons/pixel-weather.png",
+      "stageIcon": "icons/pixel-weather.png",
+      "badge": "Feature 01",
+      "badgeColor": "bg-emerald-100 text-emerald-950 border-emerald-300",
+      "description": "Looks at the usual weather for the season, how much water the crop will need, and how many full pump days that means on your land. If the pump cannot keep up, it says so before you buy seed.",
+      "specs": [
+        "Sowing dates for rabi and kharif crops",
+        "Water need worked out with the FAO-56 method",
+        "Pump days for one acre, from your HP and well depth"
       ],
-      liveTag: 'Wardha, MH • Vertisol Profile',
-      advice: 'Suitability Verdict: Highly favorable sowing window. Thermal VPD (1.15 kPa) primed for rapid seed emergence.',
+      "liveTag": "India Meteorological Department averages",
+      "advice": ""
     },
     {
-      id: 'weekly-todo',
-      stepNum: '02',
-      code: 'FEAT-02',
-      title: 'Resource-Optimized Weekly To-Do Schedule',
-      subtitle: 'Water, Fertilizer & Power Optimization with Timed Precautionary Alerts',
-      stat: '59% Water Saved',
-      statSub: 'Zero Wasted Sprays & Runs',
-      image: '/features/row-2.png',
-      icon: '/icons/pixel-calendar.png',
-      stageIcon: '/icons/pixel-calendar.png',
-      badge: 'Feature 02 • Weekly To-Do',
-      badgeColor: 'bg-sky-100 text-sky-950 border-sky-300',
-      description:
-        'A dynamic, intelligence-driven weekly to-do list designed to optimize resource usage, farmer time, and precautionary measures. Coordinates irrigation schedules, fertilizer applications, and spray timings to protect crop health.',
-      specs: [
-        'Schedules irrigation cycles to sync with rural solar feeder power',
-        'Precautionary alerts prevent chemical wash-off by delaying sprays ahead of rain',
-        'Cuts manual pump operations and saves up to 14 hours of farmer labor weekly',
+      "id": "weekly-todo",
+      "stepNum": "02",
+      "code": "",
+      "title": "One clear instruction a day",
+      "subtitle": "Which field, how many hours, from when to when",
+      "stat": "36% less water",
+      "statSub": "than six 10 cm floodings, simulated",
+      "image": "features/app-today.jpg",
+      "icon": "icons/pixel-calendar.png",
+      "stageIcon": "icons/pixel-calendar.png",
+      "badge": "Feature 02",
+      "badgeColor": "bg-sky-100 text-sky-950 border-sky-300",
+      "description": "Every day AgriVue tracks how much water is left around the roots, using live weather and your last watering. It picks the field that needs water most and fits the run inside your power supply hours.",
+      "specs": [
+        "Holds back when enough rain is on the way",
+        "Splits a big field into daily parts",
+        "Adds spraying time, weeding and photo reminders"
       ],
-      liveTag: 'Week 04 • 4 Tasks Scheduled',
-      advice: 'Efficiency Gain: Synchronized with rural feeder power. 14 hours manual labor eliminated this week.',
+      "liveTag": "Live Open-Meteo forecast",
+      "advice": ""
     },
     {
-      id: 'visual-farm',
-      stepNum: '03',
-      code: 'FEAT-03',
-      title: 'Gamified Multi-Crop Farm Dashboard',
-      subtitle: 'Visual Bird’s-Eye Twin of the Entire Farm & Multi-Crop Growth Canopy',
-      stat: '100% Whole Farm',
-      statSub: 'Visual Multi-Crop Coverage',
-      image: '/features/row-3.png',
-      icon: '/crops/paddy.png',
-      stageIcon: '/crops/paddy.png',
-      badge: 'Feature 03 • Visual Farm',
-      badgeColor: 'bg-amber-100 text-amber-950 border-amber-300',
-      description:
-        'A gamified visual interface displaying the farmer’s entire acreage and all planted crops simultaneously. Tracks multi-crop vegetative growth, canopy development, and harvest timelines in an intuitive pixel dashboard.',
-      specs: [
-        'Visual bird’s-eye perspective shows all farm quadrants and crop varieties',
-        'Simultaneous growth indicators for multi-crop setups (Paddy, Soybean, Cotton)',
-        'Gamified progress bars and canopy health scores reward optimal management',
+      "id": "feeder",
+      "stepNum": "03",
+      "code": "",
+      "title": "A turn for every pump in the village",
+      "subtitle": "Spread the starts, lower the peak",
+      "stat": "24% lower peak",
+      "statSub": "60 pumps, everyone taking part, simulated",
+      "image": "features/app-feeder.jpg",
+      "icon": "logos/lightning.png",
+      "stageIcon": "logos/lightning.png",
+      "badge": "Feature 03",
+      "badgeColor": "bg-amber-100 text-amber-950 border-amber-300",
+      "description": "When 3-phase power arrives, auto-starters switch on every pump together. AgriVue spreads the start times across the same supply hours, so the transformer sees far fewer motors at once.",
+      "specs": [
+        "Most motors starting in one 15 minutes: 60 down to 5",
+        "Can follow the output of a solar feeder",
+        "Shows what happens if only some farmers join"
       ],
-      liveTag: '3 Plots Active • Canopy Level 4',
-      advice: 'Farm Canopy Level 4: Whole-field multi-crop synchronization unlocked +18% harvest logistics efficiency.',
+      "liveTag": "Simulated village",
+      "advice": ""
     },
     {
-      id: 'infection-detection',
-      stepNum: '04',
-      code: 'FEAT-04',
-      title: 'Early Infection Detection & Rapid Mitigation',
-      subtitle: 'Weekly Leaf Scans, Early Disease Spotting & Targeted Loss Minimization',
-      stat: '48-Hr Alert',
-      statSub: 'Stops 35% Yield Loss',
-      image: '/features/row-4.png',
-      icon: '/logos/leaf.png',
-      stageIcon: '/logos/leaf.png',
-      badge: 'Feature 04 • Infection Detection',
-      badgeColor: 'bg-rose-100 text-rose-950 border-rose-300',
-      description:
-        'Weekly leaf and canopy camera captures detect fungal infections, rust, and pests at the microscopic stage (<11% coverage). Instantly prescribes targeted organic or chemical mitigation recipes to minimize losses before spread.',
-      specs: [
-        'Weekly smartphone/camera scan analyzes 40+ Indian crop pathogens',
-        'Provides immediate curative spray recipes with precise dosage calculations',
-        'Prevents outbreak escalations that could destroy up to 35% of standing yield',
+      "id": "infection-detection",
+      "stepNum": "04",
+      "code": "",
+      "title": "Check a leaf with the phone camera",
+      "subtitle": "12 maize and tomato problems, works without internet after the first check",
+      "stat": "62% right in field photos",
+      "statSub": "95% on clean photos; both never seen before",
+      "image": "features/app-leaf.jpg",
+      "icon": "logos/leaf.png",
+      "stageIcon": "logos/leaf.png",
+      "badge": "Feature 04",
+      "badgeColor": "bg-rose-100 text-rose-950 border-rose-300",
+      "description": "Take one photo of a leaf. The model runs on the phone itself, names the likely problem and gives the first steps. If it is not sure, it says so. A second photo measures how much of the field is green.",
+      "specs": [
+        "Trained on 5,535 lab and field photos",
+        "Says when it is not sure, or when it is another plant",
+        "Sends you to your KVK before you buy a chemical"
       ],
-      liveTag: 'Weekly Scan #03 • Rust Detected',
-      advice: 'Immediate Curative Measure: Spray 2.5ml Mancozeb/L tomorrow at 07:00 AM. 35% crop loss averted.',
+      "liveTag": "Runs on the phone",
+      "advice": ""
     },
     {
-      id: 'multilingual-chatbot',
-      stepNum: '05',
-      code: 'FEAT-05',
-      title: 'Multilingual Agronomic Voice & Chatbot',
-      subtitle: 'Conversational AI Asking & Answering Daily To-Do and Crop Queries',
-      stat: '10+ Languages',
-      statSub: 'Hindi, Marathi, Telugu & More',
-      image: '/features/row-5.png',
-      icon: '/icons/life-cycle/chatbot-pixel.png',
-      stageIcon: '/icons/life-cycle/chatbot-pixel.png',
-      badge: 'Feature 05 • Multilingual Chatbot',
-      badgeColor: 'bg-purple-100 text-purple-950 border-purple-300',
-      description:
-        'A 24/7 multilingual conversational chatbot that proactively asks and answers questions regarding daily to-dos, spray timings, fertilizer queries, and weather precautions in the farmer’s native language.',
-      specs: [
-        'Native voice & text support in Hindi, Marathi, Telugu, Tamil, and English',
-        'Proactively queries farmers on task completion and crop observations',
-        'Provides instant agronomic advice without waiting for physical extension officers',
+      "id": "multilingual-chatbot",
+      "stepNum": "05",
+      "code": "",
+      "title": "Ask by voice in your language",
+      "subtitle": "English, Hindi and Marathi",
+      "stat": "3 languages",
+      "statSub": "typed or spoken",
+      "image": "features/app-ask.jpg",
+      "icon": "icons/life-cycle/chatbot-pixel.png",
+      "stageIcon": "icons/life-cycle/chatbot-pixel.png",
+      "badge": "Feature 05",
+      "badgeColor": "bg-purple-100 text-purple-950 border-purple-300",
+      "description": "Ask whether to run the pump, when it will rain or when to spray. Answers come from your own farm plan, not from a general script, and can be read aloud.",
+      "specs": [
+        "Understands Hindi typed in English letters",
+        "Works from the saved plan when offline",
+        "Gives the Kisan Call Centre number when it cannot help"
       ],
-      liveTag: 'AI Active • Voice / Text Q&A',
-      advice: 'Multilingual Intelligence: Instant dialect voice guidance for rain precautions and daily fertilizer mixing.',
+      "liveTag": "Answers from your plan",
+      "advice": ""
     },
     {
-      id: 'inventory-shelflife',
-      stepNum: '06',
-      code: 'FEAT-06',
-      title: 'Inventory & Shelf Life Management System',
-      subtitle: 'Moisture Threshold Curing, Spoilage Prevention & Prime Mandi Window',
-      stat: '180 Days Safe',
-      statSub: 'Zero Spoilage Guarantee',
-      image: '/features/row-6.png',
-      icon: '/icons/life-cycle/inventory-pixel.png',
-      stageIcon: '/icons/life-cycle/inventory-pixel.png',
-      badge: 'Feature 06 • Inventory & Storage',
-      badgeColor: 'bg-emerald-100 text-emerald-950 border-emerald-300',
-      description:
-        'End-to-end post-harvest inventory and shelf-life tracking. Monitors storage moisture (<12%) to prevent fungal aflatoxin and weevil attacks, while analyzing mandi price trends to guide farmers on the optimal selling window.',
-      specs: [
-        'Real-time moisture and humidity tracking prevents post-harvest storage rot',
-        'Calculates safe storage shelf life and hermetic bagging longevity',
-        'Aligns sales with regional mandi price peaks to eliminate distress selling',
+      "id": "inventory-shelflife",
+      "stepNum": "06",
+      "code": "",
+      "title": "Sell now or store?",
+      "subtitle": "Storage cost and spoilage counted before you decide",
+      "stat": "Break-even price",
+      "statSub": "for your own quantity",
+      "image": "features/app-store.jpg",
+      "icon": "icons/life-cycle/inventory-pixel.png",
+      "stageIcon": "icons/life-cycle/inventory-pixel.png",
+      "badge": "Feature 06",
+      "badgeColor": "bg-emerald-100 text-emerald-950 border-emerald-300",
+      "description": "Enter today’s mandi rate and the rate you expect later. AgriVue takes off storage cost and spoilage and shows the price you must get for waiting to be worth it.",
+      "specs": [
+        "Safe moisture level before bagging",
+        "Links to eNAM and Agmarknet for real rates",
+        "No promises about future prices"
       ],
-      liveTag: 'Bin #02 • 11.8% Safe Moisture',
-      advice: 'Net Mandi Gain: Avoided distress sale. Estimated ₹47,600 additional profit by holding under hermetic storage.',
-    },
+      "liveTag": "Your own figures",
+      "advice": ""
+    }
   ];
 
   // Track scroll position to update center line height and active feature
@@ -207,9 +201,7 @@ export default function FeaturesSection() {
 
         {/* Subtitle with solid black backdrop to mask grid lines */}
         <div className="relative z-10 max-w-3xl mx-auto mt-4 mb-8 text-center px-6 py-4 bg-black rounded-xl shadow-[0_0_40px_20px_rgba(0,0,0,1)]">
-          <p className="font-neris text-sm sm:text-base md:text-lg text-stone-200 leading-relaxed font-normal">
-            From <span className="text-sky-400 font-bold">crop analysis</span> and <span className="text-sky-400 font-bold">weekly to-do schedules</span> to <span className="text-sky-400 font-bold">gamified farm visuals</span>, <span className="text-sky-400 font-bold">infection detection</span>, <span className="text-sky-400 font-bold">multilingual AI chat</span>, and <span className="text-sky-400 font-bold">inventory shelf life control</span>.
-          </p>
+          <p className="font-neris text-sm sm:text-base md:text-lg text-stone-200 leading-relaxed font-normal">Six tools in one phone app, from choosing a crop to selling it. These are screens from the working prototype.</p>
         </div>
 
         {/* 3. VERTICAL CENTER TIMELINE CONTAINER */}
@@ -246,7 +238,7 @@ export default function FeaturesSection() {
                           {/* Card Header */}
                           <div className="flex items-center justify-between mb-3">
                             <span className="text-[11px] font-neris font-black text-stone-600 uppercase tracking-wider">
-                              ROW {feat.stepNum} // {feat.code}
+                               {feat.code}
                             </span>
                             <span className={`text-[10px] font-neris font-black px-2 py-0.5 rounded border ${feat.badgeColor}`}>
                               {feat.badge}
@@ -312,8 +304,7 @@ export default function FeaturesSection() {
                           src={feat.image} 
                           alt={`Row ${feat.stepNum} - ${feat.title}`} 
                           className="w-full h-auto max-h-[420px] object-contain rounded-xl select-none pointer-events-none drop-shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
-                          style={{ imageRendering: 'pixelated' }}
-                          loading="lazy"
+                          style={{ imageRendering: 'auto' }}
                         />
                       </div>
                     )}
@@ -349,7 +340,7 @@ export default function FeaturesSection() {
                           {/* Card Header */}
                           <div className="flex items-center justify-between mb-3">
                             <span className="text-[11px] font-neris font-black text-stone-600 uppercase tracking-wider">
-                              ROW {feat.stepNum} // {feat.code}
+                               {feat.code}
                             </span>
                             <span className={`text-[10px] font-neris font-black px-2 py-0.5 rounded border ${feat.badgeColor}`}>
                               {feat.badge}
@@ -415,8 +406,7 @@ export default function FeaturesSection() {
                           src={feat.image} 
                           alt={`Row ${feat.stepNum} - ${feat.title}`} 
                           className="w-full h-auto max-h-[420px] object-contain rounded-xl select-none pointer-events-none drop-shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
-                          style={{ imageRendering: 'pixelated' }}
-                          loading="lazy"
+                          style={{ imageRendering: 'auto' }}
                         />
                       </div>
                     )}

@@ -17,7 +17,7 @@ export default function ProblemSection() {
       number: '01',
       phase: 'Sowing',
       seasonWindow: 'Pre-Monsoon (June – July)',
-      icon: '/logos/leaf.png',
+      icon: 'logos/leaf.png',
       rameshQuestion:
         '“A light drizzle fell yesterday, but will the monsoon hold? If I plant today and the dry spell lasts, the seeds will scorch. But if I wait, am I losing precious growing days? When should I sow?”',
       headline: 'Late sowing costs up to 51 kg/ha every day',
@@ -34,15 +34,15 @@ export default function ProblemSection() {
       number: '02',
       phase: 'Irrigation',
       seasonWindow: 'Vegetative Growth (August – September)',
-      icon: '/logos/water-drop.png',
+      icon: 'logos/water-drop.png',
       rameshQuestion:
         '“The field surface looks baked and cracked under the midday sun. Should I turn on the borewell and flood the whole acre until water stands ankle-deep, or has the root zone already had enough?”',
       headline: 'Flood irrigation wastes 60–70% of the water pumped',
       stat: '60–70%',
       statLabel: 'Water Pumped is Wasted',
       narrative:
-        'Root systems only absorb moisture within their upper 30cm root zone. Flooding the field until it ponds chokes root respiration, washes away expensive urea fertilizer, and forces Ramesh’s 7.5 HP pump to drain the village aquifer for 6 redundant hours.',
-      theCost: 'Depletes the local water table by 15+ feet every season while drowning roots.',
+        'Root systems only absorb moisture within their upper 30cm root zone. Flooding the field until it ponds chokes root respiration, washes away expensive urea fertilizer, and forces Ramesh’s 5 HP pump to drain the village aquifer for 6 redundant hours.',
+      theCost: 'Drains the well faster and drowns the roots.',
       tag: 'Chapter 02: Irrigation',
       tagColor: 'text-sky-900 bg-sky-100 border-sky-300',
     },
@@ -51,14 +51,14 @@ export default function ProblemSection() {
       number: '03',
       phase: 'Energy',
       seasonWindow: 'Dry Spells & Peak Demand (October – November)',
-      icon: '/logos/lightning.png',
+      icon: 'logos/lightning.png',
       rameshQuestion:
         '“The village power feeder only turns ON around 2:30 AM without warning. If I am asleep, my crops will miss their turn. Should I wedge the pump starter switch permanently ON all night?”',
       headline: "Up to 20% of India's electricity goes to farming, much of it on pumps left running overnight",
       stat: 'Up to 20%',
       statLabel: "Of India's Total Electricity",
       narrative:
-        'Because three-phase electricity arrives unpredictably in the dead of night, millions of pumps run unattended for hours after fields are already saturated. Frequent voltage spikes burn out Ramesh’s motor, costing ₹8,500 to rewind while burdening state power utilities.',
+        'Because three-phase electricity arrives unpredictably in the dead of night, millions of pumps run unattended for hours after fields are already saturated. Frequent voltage spikes burn out Ramesh’s motor, leaving him a repair bill he never planned for while burdening state power utilities.',
       theCost: 'Causes recurrent motor burnouts and severe grid AT&C losses.',
       tag: 'Chapter 03: Energy',
       tagColor: 'text-amber-900 bg-amber-100 border-amber-300',
@@ -68,14 +68,14 @@ export default function ProblemSection() {
       number: '04',
       phase: 'After Harvest',
       seasonWindow: 'Harvest & Mandi Sale (December – January)',
-      icon: '/logos/bar-chart.png',
+      icon: 'logos/bar-chart.png',
       rameshQuestion:
         '“After five months of backbreaking work, the local trader claims my grain has 17% moisture and cuts the rate by ₹400 per quintal. Do I accept the loss or risk it rotting with nowhere to store it?”',
       headline: '₹1.53 lakh crore lost to post-harvest losses every year',
       stat: '₹1.53L Cr',
       statLabel: 'Lost Nationally Every Year',
       narrative:
-        'Without satellite canopy moisture monitoring or localized weather guidance at cutting time, grain is either harvested with excessive moisture or damaged by unseasonal rains. Lacking storage facilities, Ramesh is forced into a distress sale to middlemen.',
+        'Without local weather guidance at cutting time, grain is either harvested with excessive moisture or damaged by unseasonal rains. Lacking storage facilities, Ramesh is forced into a distress sale to middlemen.',
       theCost: 'Wipes out operational profits despite record baseline harvest effort.',
       tag: 'Chapter 04: After Harvest',
       tagColor: 'text-orange-900 bg-orange-100 border-orange-300',
@@ -122,7 +122,7 @@ export default function ProblemSection() {
               {/* Illustrated Pixel Scene of Ramesh on his farm with pixel animations */}
               <div className="lg:col-span-7 relative overflow-hidden rounded-lg border-2 border-[#121c15] shadow-md group">
                 <img 
-                  src="/pixel-ramesh-farm.jpg" 
+                  src="pixel-ramesh-farm.jpg" 
                   alt="Farmer Ramesh on his 1.5 hectare farm next to his water pump"
                   className="w-full h-auto object-cover select-none pointer-events-none block"
                   style={{ imageRendering: 'pixelated' }}

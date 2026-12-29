@@ -18,23 +18,32 @@ export default function Footer({ onNavigate }) {
   ];
 
   const featuresList = [
-    'Crop Analysis & Climate Fit',
-    'Resource-Optimized Weekly To-Do',
-    'Gamified Multi-Crop Farm Twin',
-    'Early Infection Detection',
-    'Multilingual Agronomic Chatbot',
-    'Inventory & Shelf Life Control',
+    'Daily pump plan from live weather',
+    'Village feeder schedule',
+    'Leaf disease check on the phone',
+    'Field cover from a photo',
+    'Voice help in Hindi, Marathi and English',
+    'Sell or store calculator',
   ];
 
   const impactHighlights = [
-    '~370 kWh Saved Per Farm / Season',
-    '59% Water Saved vs Blind Flooding',
-    '51 kg/ha Daily Delay Penalty Shield',
-    '₹1.53 Lakh Crore Harvest Loss Defense',
+    '36% less water than heavy flooding (simulated)',
+    '24% lower feeder peak (simulated)',
+    'Leaf checker: 62% right on field photos, 95% on clean ones',
+    'Next: a field trial with real farmers',
   ];
 
   return (
-    <footer className="relative w-full bg-[#d8ecfd] text-sky-950 pt-6 sm:pt-8 pb-10 px-4 sm:px-6 lg:px-12 border-t-4 border-[#075985] overflow-hidden font-neris">
+    <footer className="relative w-full bg-black text-[#FCF2DF] pt-8 sm:pt-10 pb-12 px-4 sm:px-6 lg:px-12 border-t-4 border-stone-900 overflow-hidden font-neris">
+      {/* Background Pixel Grid Pattern (Clean White Grids on Black) to blend seamlessly with preceding sections */}
+      <div 
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: `linear-gradient(to right, rgba(255, 255, 255, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 1px, transparent 1px)`,
+          backgroundSize: '32px 32px'
+        }}
+      />
+
       <div className="relative max-w-7xl mx-auto flex flex-col gap-10">
 
         {/* 1. MAIN 4-COLUMN FOOTER CONTENT */}
@@ -44,29 +53,32 @@ export default function Footer({ onNavigate }) {
           <div className="space-y-4">
             <div 
               onClick={scrollToTop}
-              className="flex items-center gap-2.5 cursor-pointer select-none max-w-fit"
+              className="pixel-box-stepped max-w-fit cursor-pointer group"
+              title="Return to top"
             >
-              <img 
-                src="/logo.png" 
-                alt="Agrivue" 
-                className="h-8 sm:h-9 w-auto object-contain select-none pointer-events-none"
-                style={{ imageRendering: 'pixelated' }}
-              />
+              <div className="pixel-box-inner bg-[#FCF2DF] px-3.5 py-1.5 flex items-center justify-center">
+                <img 
+                  src="logo.png" 
+                  alt="Agrivue" 
+                  className="h-7 sm:h-8 w-auto object-contain select-none pointer-events-none group-hover:scale-105 transition-transform"
+                  style={{ imageRendering: 'pixelated' }}
+                />
+              </div>
             </div>
             
-            <p className="text-xs sm:text-sm text-sky-900 leading-relaxed font-medium">
-              Autonomous agronomic intelligence, root-depth telemetry, and rural solar feeder dispatch designed specifically for Indian smallholders.
+            <p className="text-xs sm:text-sm text-stone-300 leading-relaxed font-medium">
+              Tells a small farmer when to run the pump, for how long, and when to leave it off. No sensors needed, only a phone.
             </p>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#bde0fe] border border-[#90caf9] text-[11px] font-bold text-sky-950">
-              <span className="w-2 h-2 rounded-full bg-sky-600 animate-pulse" />
-              <span>Platform Active • Kharif & Rabi Sync</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#142619] border border-[#2b4d34] text-[11px] font-bold text-emerald-300">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 " />
+              <span>Prototype for the Yuva Yodha Energy Tech Hackathon</span>
             </div>
           </div>
 
           {/* Column 2: Navigation Links */}
           <div className="space-y-3">
-            <span className="text-[11px] font-black text-sky-950 uppercase tracking-wider block">
+            <span className="text-[11px] font-black text-[#FCF2DF] uppercase tracking-wider block">
               Quick Navigation
             </span>
             <ul className="space-y-2 text-xs sm:text-sm font-bold">
@@ -74,9 +86,9 @@ export default function Footer({ onNavigate }) {
                 <li key={link.id}>
                   <button
                     onClick={() => onNavigate && onNavigate(link.id)}
-                    className="text-sky-900 hover:text-sky-600 transition-colors cursor-pointer flex items-center gap-1.5 font-bold"
+                    className="text-stone-300 hover:text-[#fbc33c] transition-colors cursor-pointer flex items-center gap-1.5 font-bold"
                   >
-                    <span className="text-sky-600 font-black">›</span>
+                    <span className="text-[#fbc33c] font-black">›</span>
                     <span>{link.label}</span>
                   </button>
                 </li>
@@ -86,13 +98,13 @@ export default function Footer({ onNavigate }) {
 
           {/* Column 3: Platform Capabilities */}
           <div className="space-y-3">
-            <span className="text-[11px] font-black text-sky-950 uppercase tracking-wider block">
+            <span className="text-[11px] font-black text-[#FCF2DF] uppercase tracking-wider block">
               Core Capabilities
             </span>
-            <ul className="space-y-2 text-xs text-sky-900 font-medium">
+            <ul className="space-y-2 text-xs text-stone-300 font-medium">
               {featuresList.map((feat, idx) => (
                 <li key={idx} className="flex items-start gap-1.5">
-                  <span className="text-sky-600 font-black shrink-0 mt-0.5">•</span>
+                  <span className="text-emerald-400 font-black shrink-0 mt-0.5">•</span>
                   <span className="leading-snug">{feat}</span>
                 </li>
               ))}
@@ -101,13 +113,13 @@ export default function Footer({ onNavigate }) {
 
           {/* Column 4: Measured Impact */}
           <div className="space-y-3">
-            <span className="text-[11px] font-black text-sky-950 uppercase tracking-wider block">
-              Measured Scale
+            <span className="text-[11px] font-black text-[#FCF2DF] uppercase tracking-wider block">
+              Results so far
             </span>
-            <ul className="space-y-2 text-xs text-sky-900 font-medium">
+            <ul className="space-y-2 text-xs text-stone-300 font-medium">
               {impactHighlights.map((imp, idx) => (
                 <li key={idx} className="flex items-start gap-1.5">
-                  <span className="text-sky-600 font-black shrink-0 mt-0.5">✓</span>
+                  <span className="text-emerald-400 font-black shrink-0 mt-0.5">✓</span>
                   <span className="leading-snug">{imp}</span>
                 </li>
               ))}
@@ -117,16 +129,16 @@ export default function Footer({ onNavigate }) {
         </div>
 
         {/* 2. BOTTOM BAR (Copyright & National Pride) */}
-        <div className="pt-6 border-t-2 border-[#b9defc] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sky-900 font-medium">
+        <div className="pt-6 border-t border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400 font-medium">
           <div className="flex items-center gap-2 text-center sm:text-left">
-            <span>Built for Bharat • Empowering farmers across Maharashtra, Punjab, Haryana & Telangana</span>
+            <span>Built for Bharat</span>
             <span>🇮🇳</span>
           </div>
 
-          <div className="flex items-center gap-4 text-sky-800 font-bold text-[11px]">
-            <span>© 2026 Agrivue Agritech Technologies Pvt. Ltd.</span>
+          <div className="flex items-center gap-4 text-stone-400 font-bold text-[11px]">
+            <span>© 2026 Team K18</span>
             <span>•</span>
-            <span className="text-sky-950">All Rights Reserved</span>
+            <span className="text-[#FCF2DF]">All Rights Reserved</span>
           </div>
         </div>
 

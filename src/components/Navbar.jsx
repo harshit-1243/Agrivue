@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 
-export default function Navbar({ onNavigate }) {
+export default function Navbar({ onNavigate, onGetStarted }) {
   const [activeItem, setActiveItem] = useState('Home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -50,7 +50,7 @@ export default function Navbar({ onNavigate }) {
             className="flex items-center gap-2 cursor-pointer select-none shrink-0"
           >
             <img 
-              src="/logo.png" 
+              src="logo.png" 
               alt="Agrivue" 
               className="h-7 sm:h-8 w-auto object-contain select-none pointer-events-none"
               style={{ imageRendering: 'pixelated' }}
@@ -84,7 +84,11 @@ export default function Navbar({ onNavigate }) {
           <div className="flex items-center gap-2.5 shrink-0">
             <button
               onClick={() => {
-                if (onNavigate) onNavigate('problem');
+                if (onGetStarted) {
+                  onGetStarted();
+                } else if (onNavigate) {
+                  onNavigate('problem');
+                }
               }}
               className="group relative flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 bg-[#092617] hover:bg-[#0c331f] text-white border-2 border-[#121c15] rounded-lg shadow-sm transition-all active:scale-95 cursor-pointer whitespace-nowrap"
             >
@@ -149,6 +153,21 @@ export default function Navbar({ onNavigate }) {
                 </button>
               );
             })}
+
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                if (onGetStarted) {
+                  onGetStarted();
+                } else if (onNavigate) {
+                  onNavigate('problem');
+                }
+              }}
+              className="mt-1 w-full flex items-center justify-center gap-1.5 px-3 py-2 bg-[#092617] hover:bg-[#0c331f] text-white border border-[#121c15] rounded-md shadow-xs text-sm font-bold cursor-pointer"
+            >
+              <span>Get Started</span>
+              <span>→</span>
+            </button>
           </div>
         </div>
       )}
