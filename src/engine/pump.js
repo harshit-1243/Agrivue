@@ -1,12 +1,14 @@
 // Pump hydraulics, energy and the choice of when to run.
+import { METHODS } from './crops.js';
 export const KW_PER_HP = 0.746;
 // Litres per hour at a given head. `wireToWater` is overall efficiency (motor x pump x pipe).
-export function flowLph({ hp, headM, wireToWater = 0.4, measuredLpm }) {
-  if (measuredLpm > 0) return measuredLpm * 60; // bucket test beats the estimate
-  return ((hp * KW_PER_HP * 1000 * wireToWater) / (1000 * 9.81 * headM)) * 3600 * 1000;
+export function flowLph({ hp, headM, wireToWater = 0.4, measuredLpm }, method = 'flood') {
+  const head = headM + METHODS[method].pressureM;
+  if (measuredLpm > 0) return (measuredLpm * 60 * headM) / head; // bucket test beats the estimate
+  return ((hp * KW_PER_HP * 1000 * wireToWater) / (1000 * 9.81 * head)) * 3600 * 1000;
 }
-export function pumpRun(pump, litres) {
-  const hours = litres / flowLph(pump);
+export function pumpRun(pump, litres, method) {
+  const hours = litres / flowLph(pump, method);
   return { minutes: Math.round(hours * 60), kwh: hours * pump.hp * KW_PER_HP };
 }
 const toMin = (s) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };

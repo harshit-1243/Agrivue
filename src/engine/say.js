@@ -17,9 +17,9 @@ const P = {
     mr: (o) => `${o.tomorrow ? 'उद्या ' : ''}${o.crop} पिकाला ${o.from} ते ${o.to} पर्यंत, ${o.time} पंप चालवा.`,
   },
   section: {
-    en: (o) => `This waters part ${o.a} of ${o.b} of the field. Do the next part the day after.`,
-    hi: (o) => `इससे खेत के ${o.b} में से भाग ${o.a} को पानी मिलेगा। अगला भाग उसके अगले दिन करें।`,
-    mr: (o) => `यामुळे शेताच्या ${o.b} पैकी भाग ${o.a} ला पाणी मिळेल. पुढचा भाग त्यानंतरच्या दिवशी करा.`,
+    en: (o) => `This waters part ${o.a} of ${o.b} of the field. Do the next part ${o.tomorrow ? 'the day after' : 'tomorrow'}.`,
+    hi: (o) => `इससे खेत के ${o.b} में से भाग ${o.a} को पानी मिलेगा। अगला भाग ${o.tomorrow ? 'उसके अगले दिन' : 'कल'} करें।`,
+    mr: (o) => `यामुळे शेताच्या ${o.b} पैकी भाग ${o.a} ला पाणी मिळेल. पुढचा भाग ${o.tomorrow ? 'त्यानंतरच्या दिवशी' : 'उद्या'} करा.`,
   },
   none: {
     en: (o) => (o.days == null ? 'Keep the pump off today. No field needs water this week.' : `Keep the pump off today. The next watering is due in about ${o.days} day${o.days === 1 ? '' : 's'}, for your ${o.crop}.`),

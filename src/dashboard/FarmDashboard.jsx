@@ -11,7 +11,7 @@ export default function FarmDashboard({ onBackToHome }) {
   useEffect(() => { document.documentElement.lang = s.farm.lang; return () => { document.documentElement.lang = 'en'; }; }, [s.farm.lang]);
   const item = ([id, label, Icon], mob) => <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => go(id)} className={mob ? `flex-1 min-h-14 grid place-items-center content-center gap-0.5 text-[13px] font-bold cursor-pointer ${tab === id ? 'text-[#fbc33c]' : 'text-[#dfe6d8]'}` : `min-h-11 px-3 rounded-lg font-bold text-sm cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${tab === id ? 'bg-[#fbc33c] text-stone-950' : 'text-[#FCF2DF] hover:bg-[#1a3422]'}`}><Icon className={mob ? 'w-5 h-5' : 'w-4 h-4'} aria-hidden="true" />{ui(label, s.farm.lang)}</button>;
   return (
-    <div className="min-h-screen bg-[#08120b] text-[#FCF2DF] font-neris pb-24 lg:pb-10">
+    <div style={{ colorScheme: 'dark' }} className="min-h-screen bg-[#08120b] text-[#FCF2DF] font-neris pb-24 lg:pb-10">
       <header className="sticky top-0 z-30 bg-[#08120b] border-b-2 border-[#23472f]">
         <div className="max-w-6xl mx-auto px-4 py-2 flex items-center gap-3">
           <button type="button" onClick={onBackToHome} aria-label="Back to the home page" className="w-11 h-11 grid place-items-center rounded-lg cursor-pointer hover:bg-[#1a3422]"><ArrowLeft className="w-5 h-5" /></button>

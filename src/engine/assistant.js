@@ -5,7 +5,7 @@ import { cropLength } from './water.js';
 import { sprayWindow } from './weather.js';
 import { sowingOptions } from './suit.js';
 const WORDS = {
-  sow: ['sow', 'plant ', 'बुवाई', 'बोऊं', 'बोना', 'लगाएं', 'लगाऊं', 'पेरणी', 'पेरू', 'लागवड', 'buwai', 'bona', 'lagau', 'perni', 'lagwad'],
+  sow: ['sow', 'plant ', 'बुवाई', 'बोऊं', 'बोना', 'लगाएं', 'लगाऊं', 'पेरणी', 'पेरू', 'लागवड', 'लाव', 'पेरा', 'buwai', 'bona', 'lagau', 'perni', 'lagwad'],
   yellow: ['yellow', 'peel', 'pila', 'pile', 'pili', 'पील', 'पिवळ', 'pivl', 'pival'],
   spray: ['spray', 'छिड़क', 'छिडक', 'फवार', 'chhidk', 'chidk', 'favar', 'dawa', 'दवा', 'औषध', 'pesticide'],
   disease: ['disease', 'rust', 'blight', 'spot', 'fungus', 'pest', 'insect', 'रोग', 'कीड', 'कीट', 'बीमार', 'दाग', 'डाग', 'rog', 'bimar', 'keeda', 'kida'],
@@ -44,7 +44,7 @@ export function answer(text, { plan, weather, today, nowT, lang }) {
   else if (intent === 'rain') {
     const fc = weather.daily.filter((d) => d.date >= today).slice(0, 7), mm = fc.reduce((a, d) => a + d.rain, 0), top = fc.reduce((a, d) => (d.rain > a.rain ? d : a), fc[0]);
     out = say('rain', l, { mm: Math.round(mm), hi: Math.round(Math.max(...fc.map((d) => d.tmax))), lo: Math.round(Math.min(...fc.map((d) => d.tmin))), day: new Date(top.date).toLocaleDateString({ en: 'en-IN', hi: 'hi-IN', mr: 'mr-IN' }[l], { weekday: 'long', timeZone: 'UTC' }) });
-  } else if (intent === 'spray') { const w = sprayWindow(weather.hourly, nowT); out = say('spray', l, { w: w ? `${w.date.slice(8)}/${w.date.slice(5, 7)}, ${w.from}:00-${w.to}:00` : null }); }
+  } else if (intent === 'spray') { const w = sprayWindow(weather.hourly, nowT.slice(0, 13) + ':59'); out = say('spray', l, { w: w ? `${w.date.slice(8)}/${w.date.slice(5, 7)}, ${w.from}:00-${w.to}:00` : null }); }
   else if (intent === 'power') out = say('power', l, { kwh: num(plan.run?.kwh ?? 0, 1), lpm: num(plan.flow / 60) });
   else if (intent === 'stage' && f) out = say('stage', l, { crop: name, das: f.das, stage: stageName(f.stage, l), left: Math.max(0, cropLength(f.field.crop) - f.das) });
   else out = say(intent === 'stage' ? 'unknown' : intent, l);

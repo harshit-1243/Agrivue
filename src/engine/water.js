@@ -39,6 +39,27 @@ export function stepDay(cropId, soilId, das, dr, et0, rain, netIrr) {
   const bal = start - effRain - netIrr + eta;
   return { dr: Math.min(taw, Math.max(0, bal)), lost: Math.max(0, -bal), eta, etcFull, ks, taw, raw, kc };
 }
+// Yield lost (share of maximum, FAO-33: ky x relative ET deficit) if the crop gets `net` mm today and nothing after.
+export function lossAhead(cropId, soilId, das, dr, et0, net = 0) {
+  const n = cropLength(cropId); let d = Math.max(0, dr - net), miss = 0, all = 0;
+  for (let k = 0; k < n; k++) all += kcOn(cropId, k) * et0;
+  for (let k = das; k < n; k++) { const s = stepDay(cropId, soilId, k, d, et0, 0, 0); miss += s.etcFull - s.eta; d = s.dr; }
+  return (CROPS[cropId].ky * miss) / all;
+}
+// The watering rule shared by the daily plan and the season test.
+//  - full supply up to and through flowering; mild drying is allowed in the early leaf and ripening stages
+//  - never more than one normal flooding (60 mm in the root zone) at a time, so rain still has room to soak in
+//  - near harvest, give only what keeps the expected loss under 2%, or nothing
+export const RULE = { mild: 0.25, maxNet: 60, minNet: 20, okLoss: 0.02 };
+export function waterNeed({ crop, soil, das, dr, et0, rainAhead = 0 }) {
+  const etc = kcOn(crop, das) * et0, { taw, raw } = limits(crop, soil, das, etc), stage = stageOn(crop, das), n = cropLength(crop);
+  const trigger = stage === 2 ? raw : raw + RULE.mild * (taw - raw), need = dr + etc;
+  if (need < trigger || das >= n - 8) return { net: 0, trigger, due: false, finish: das >= n - 8 };
+  if (lossAhead(crop, soil, das, dr, et0) < RULE.okLoss) return { net: 0, trigger, due: false, finish: true };
+  let net = Math.min(RULE.maxNet, need) - rainAhead;
+  for (let x = RULE.minNet; x < net; x += 5) if (lossAhead(crop, soil, das, dr, et0, x) < RULE.okLoss / 2) { net = x; break; }
+  return { net: net >= RULE.minNet ? net : 0, trigger, due: true, finish: false };
+}
 // Replay from sowing to `today` using recorded weather and the farmer's logged irrigations.
 export function currentState(field, daily, today) {
   let dr = (field.startDepletion ?? 0.25) * SOILS[field.soil].taw * rootDepth(field.crop, 0);
@@ -64,17 +85,18 @@ export function planField(field, daily, today) {
   const fc = daily.filter((d) => d.date >= today).slice(0, 7);
   // Only count rain that is likely, and discount it.
   const rain3 = fc.slice(0, 3).reduce((a, d) => a + (d.prob == null || d.prob >= 50 ? d.rain * 0.8 : 0), 0);
-  let dr = s.dr, dueIn = null; const ahead = [];
+  const et0 = fc.length ? fc.reduce((a, d) => a + d.et0, 0) / fc.length : 3.5, base = { crop: field.crop, soil: field.soil, et0 };
+  const now = waterNeed({ ...base, das: s.das, dr: s.dr });
+  let dr = s.dr, dueIn = null, netDue = 0; const ahead = [];
   fc.forEach((d, i) => {
+    const w = waterNeed({ ...base, das: s.das + i, dr });
+    if (w.due && dueIn == null) { dueIn = i; netDue = w.net; }
     const r = stepDay(field.crop, field.soil, s.das + i, dr, d.et0, d.prob == null || d.prob >= 50 ? d.rain * 0.8 : 0, 0);
-    const hit = dr + r.etcFull >= r.raw; if (hit && dueIn == null) dueIn = i;
-    dr = r.dr; ahead.push({ date: d.date, dr, raw: r.raw, taw: r.taw });
+    dr = r.dr; ahead.push({ date: d.date, dr });
   });
-  const net = Math.max(0, s.dr + (fc[0] ? kcOn(field.crop, s.das) * fc[0].et0 : 3) - rain3);
-  const nearHarvest = s.das > cropLength(field.crop) - 12;
-  let action = 'wait';
-  if (dueIn === 0) action = rain3 >= 0.5 * s.dr ? 'rainHold' : 'irrigate';
-  if (nearHarvest && action === 'irrigate') action = 'dryDown';
-  const mm = action === 'irrigate' ? net / eff : 0;
-  return { ...s, action, dueIn, rain3, netMm: action === 'irrigate' ? net : 0, grossMm: mm, litres: Math.round((mm / 1000) * area * 1000), ahead };
+  let action = 'wait', net = 0;
+  if (now.finish && s.stage >= 2 && s.dr >= now.trigger * 0.6) action = 'dryDown';
+  if (dueIn === 0) { net = Math.max(RULE.minNet, now.net - rain3); action = rain3 >= 0.5 * s.dr ? 'rainHold' : 'irrigate'; }
+  // `raw` is the depletion at which this rule waters; the soil gauge draws its line there.
+  return { ...s, raw: now.trigger, action, dueIn, netDue, rain3, litres: action === 'irrigate' ? Math.round((net / eff) * area) : 0, ahead };
 }

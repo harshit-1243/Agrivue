@@ -22,7 +22,7 @@ export default function HowItWorksSection() {
   const { field: f, run, flow } = useMemo(() => {
     const today = todayIso(), full = Math.round((130 / METHODS[method].eff) * ACRE * 10000);
     const farm = { fields: [{ id: 'x', name: 'Field', crop, areaHa: ACRE, sown: addDays(today, -AGE), soil: 'clay', method, log: [{ date: addDays(today, -ago), litres: full }] }], pump: { hp: +hp, headM: 18, wireToWater: 0.4 }, supply: { from: '09:00', to: '17:00' } };
-    const p = farmPlan(farm, offlineWeather(today), today); return { field: p.fields[0], run: p.run, flow: p.flow };
+    const p = farmPlan(farm, offlineWeather(today), today); return { field: p.fields[0], run: p.run, flow: p.fields[0].flow };
   }, [crop, ago, hp, method]);
   const name = CROPS[crop].name.toLowerCase(), pct = Math.round(f.wetness * 100), line = Math.round(100 * (1 - f.raw / f.taw));
   return (

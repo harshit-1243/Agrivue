@@ -43,7 +43,7 @@ export default function Today({ s, go }) {
   const doneField = doneRun && farm.fields.find((f) => f.id === doneRun.field);
   const head = doneRun ? null : r ? say('run', l, { crop: cropName(r.field.crop, l), time: dur(r.slot.minutes, l), from: r.slot.from, to: r.slot.to, tomorrow: r.tomorrow })
     : hold ? say('rainHold', l, { crop: cropName(hold.field.crop, l), mm: Math.round(hold.rain3) }) : say('none', l, { days: next?.dueIn, crop: next ? cropName(next.field.crop, l) : '' });
-  const sub = r && !doneRun && r.sections > 1 ? say('section', l, { a: r.section, b: r.sections }) : '';
+  const sub = r && !doneRun && r.sections > 1 ? say('section', l, { a: r.section, b: r.sections, tomorrow: r.tomorrow }) : '';
   const fc = weather.daily.filter((d) => d.date >= today).slice(0, 7), key = `tasks-${today}`, ticks = farm.done[key] || [];
   const toggle = (id) => update((f) => ({ done: { ...f.done, [key]: ticks.includes(id) ? ticks.filter((x) => x !== id) : [...ticks, id] } }));
   const main = r || next || plan.fields[0];
@@ -55,7 +55,7 @@ export default function Today({ s, go }) {
             <p className="font-bold text-emerald-900 text-sm mb-2">{new Date(`${today}T00:00`).toLocaleDateString(LANGS[l].voice, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
             {doneRun ? <h2 className="font-black text-2xl sm:text-4xl leading-tight">{dayDone(!!doneField?.job, l)}</h2> : <h2 lang={l} className="font-black text-2xl sm:text-4xl leading-tight">{head}</h2>}
             {sub && <p lang={l} className="mt-2 text-base">{sub}</p>}
-            {r && !doneRun && <p className="mt-3 text-base text-stone-800">{amount(num(r.litresToday), num(r.kwh, 1), l)} {l !== 'en' ? '' : r.slot.dark ? 'Your supply is at night this week, so carry a torch and boots.' : r.fillsWindow ? 'The field is large for this pump, so it needs the full supply window.' : 'This is the calmest, coolest part of the supply hours left.'}</p>}
+            {r && !doneRun && <p className="mt-3 text-base text-stone-800">{amount(num(r.litresToday), num(r.kwh, 1), l)} {l !== 'en' ? '' : r.slot.dark ? 'Your supply is at night this week, so carry a torch and boots.' : r.slot.leftover > 0 || r.sections > r.section ? 'The field is large for this pump, so it needs all the supply hours left.' : 'This is the calmest, coolest time within the supply hours left.'}</p>}
             <div className="flex flex-wrap gap-2 mt-4">
               {r && !doneRun && !asking && <Btn kind="dark" onClick={() => { setRan(Math.min(window8, Math.max(30, Math.round(r.slot.minutes / 30) * 30))); setAsking(true); }}><Check className="inline w-4 h-4 mr-1.5 -mt-0.5" />{ui(r.tomorrow ? 'I already ran it today' : 'I ran the pump', l)}</Btn>}
               {head && <Btn kind="dark" onClick={() => speak(`${head} ${sub}`, l)}><Volume2 className="inline w-4 h-4 mr-1.5 -mt-0.5" />{ui('Listen', l)}</Btn>}
@@ -66,7 +66,7 @@ export default function Today({ s, go }) {
           {main && main.raw && <div className="bg-[#0d1c11] text-[#FCF2DF] rounded-lg p-4 self-start sm:self-auto shrink-0"><div className="flex items-center gap-2 mb-2"><Sprite crop={CROPS[main.field.crop]} size={28} /><span className="font-bold text-sm">{main.field.name} soil: {Math.round(main.wetness * 100)}%</span></div><SoilTank p={main} /></div>}
         </div>
       </section>
-      {farm.sample && <p className="text-sm text-[#dfe6d8] px-1">This is a sample farm. {weather.source === 'climate' ? 'You are offline, so it uses the usual weather for this month.' : 'The weather and the sums are real.'} Ramesh and his fields are made up. <button type="button" className="underline font-bold cursor-pointer text-[#fbc33c] min-h-11" onClick={() => go('fields')}>Enter your own farm</button></p>}
+      {farm.sample && <p className="text-sm text-[#dfe6d8] px-1">This is a sample farm. {loading ? 'Getting live weather.' : weather.source === 'climate' ? 'You are offline, so it uses the usual weather for this month.' : 'The weather and the sums are real.'} Ramesh and his fields are made up. <button type="button" className="underline font-bold cursor-pointer text-[#fbc33c] min-h-11" onClick={() => go('fields')}>Enter your own farm</button></p>}
       <div className="grid lg:grid-cols-2 gap-4">
         <Panel title={ui('To do today', l)}>
           <ul className="divide-y divide-[#23472f]">
@@ -78,7 +78,7 @@ export default function Today({ s, go }) {
         </Panel>
         <Panel title={ui('Your fields', l)} right={<button type="button" className="text-sm underline cursor-pointer min-h-11 -mt-2.5" onClick={() => go('fields')}>Edit</button>}>
           <ul className="space-y-3">
-            {plan.fields.map((p) => <li key={p.field.id} className="flex items-center gap-3"><Sprite crop={CROPS[p.field.crop]} size={44} /><div className="flex-1 min-w-0"><p className="font-bold">{p.field.name}: {CROPS[p.field.crop].name}{l !== 'en' && ` (${cropName(p.field.crop, l)})`}</p><p lang={l} className="text-sm text-[#dfe6d8]">{p.das >= 0 ? `Day ${p.das}, ${stageName(p.stage, l)}` : 'Not sown yet'}</p><p className="text-sm text-[#dfe6d8]">{p.action === 'irrigate' ? (p.field.id === r?.field.id ? ui('Watering today', l) : ui('Next in the queue for the pump', l)) : p.action === 'rainHold' ? 'Waiting for rain' : p.action === 'dryDown' ? 'Drying down for harvest, no more water' : p.action === 'harvest' ? 'Ready to harvest' : p.dueIn == null ? ui('No water needed this week', l) : dueIn(p.dueIn, l)}</p></div>{p.raw && p.das >= 0 && <SoilTank p={p} small />}</li>)}
+            {plan.fields.map((p) => <li key={p.field.id} className="flex items-center gap-3"><Sprite crop={CROPS[p.field.crop]} size={44} /><div className="flex-1 min-w-0"><p className="font-bold">{p.field.name}: {CROPS[p.field.crop].name}{l !== 'en' && ` (${cropName(p.field.crop, l)})`}</p><p lang={l} className="text-sm text-[#dfe6d8]">{p.das >= 0 ? `Day ${p.das}, ${stageName(p.stage, l)}` : 'Not sown yet'}</p><p className="text-sm text-[#dfe6d8]">{p.action === 'irrigate' ? (p.field.id === r?.field.id ? ui('Watering today', l) : ui('Next in the queue for the pump', l)) : p.action === 'rainHold' ? 'Waiting for rain' : p.action === 'dryDown' ? 'Enough water stored to finish the crop' : p.action === 'harvest' ? 'Ready to harvest' : p.dueIn == null ? ui('No water needed this week', l) : dueIn(p.dueIn, l)}</p></div>{p.raw && p.das >= 0 && <SoilTank p={p} small />}</li>)}
           </ul>
           <div className="mt-3"><Legend items={[['#3987e5', 'Water in the root zone'], ['#3a2612', 'Used up']]} /></div>
         </Panel>

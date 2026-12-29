@@ -14,33 +14,33 @@ export function supplyDay(supply, today, nowMin) {
   return b <= a && nowMin < b - 60 ? { day: addDays(today, -1), now: nowMin + 1440 } : { day: today, now: nowMin };
 }
 export function farmPlan(farm, weather, today, notBefore = 0, nowMin = 0) {
-  const flow = flowLph(farm.pump), perDay = (flow * windowMinutes(farm.supply)) / 60;
+  const hours = windowMinutes(farm.supply) / 60;
   const fields = farm.fields.map((f) => {
-    const p = planField(f, weather.daily, today), eff = METHODS[f.method].eff;
+    const p = planField(f, weather.daily, today), eff = METHODS[f.method].eff, flow = flowLph(farm.pump, f.method), perDay = flow * hours;
     // An irrigation already under way is finished section by section before a new decision is taken.
     const job = f.job && f.job.done < f.job.litres * 0.97 && f.job.start >= addDays(today, -14) ? f.job : null;
     let litres = p.litres, action = p.action;
     if (job && !['harvest', 'notSown'].includes(action)) { litres = job.litres - job.done; action = p.rain3 >= 0.5 * p.dr && p.rain3 > 5 ? 'rainHold' : 'irrigate'; }
     else if (action === 'wait' && p.dueIn != null) {
       // Big fields take several days to cover, so start early enough to finish on time.
-      const need = (((p.ahead[p.dueIn]?.dr ?? p.dr) / eff) * f.areaHa * 10000), daysNeeded = need / perDay;
-      if (p.dueIn <= Math.floor(daysNeeded / 2) && p.rain3 < 0.5 * p.dr) { action = 'irrigate'; litres = Math.round((p.dr / eff) * f.areaHa * 10000); }
+      const need = (p.netDue / eff) * f.areaHa * 10000, daysNeeded = need / perDay;
+      if (p.dueIn <= Math.floor(daysNeeded / 2) && p.rain3 < 0.5 * p.dr) { action = 'irrigate'; litres = Math.round((Math.min(p.netDue, p.dr) / eff) * f.areaHa * 10000); }
     }
     const total = job ? job.litres : litres, sections = Math.max(1, Math.ceil(total / perDay)), section = job ? Math.min(sections, Math.floor(job.done / perDay) + 1) : 1;
-    return { field: f, ...p, action, litres: action === 'irrigate' ? litres : 0, sections, section, stress: p.dr / p.raw };
+    return { field: f, ...p, flow, action, litres: action === 'irrigate' ? litres : 0, sections, section, stress: p.dr / p.raw };
   });
   // One pump: serve a started job first, then the driest field.
   const queue = fields.filter((x) => x.action === 'irrigate').sort((a, b) => (b.field.job ? 1 : 0) - (a.field.job ? 1 : 0) || b.stress - a.stress);
   let run = null;
   if (queue.length) {
-    const q = queue[0], want = pumpRun(farm.pump, q.litres);
+    const q = queue[0], want = pumpRun(farm.pump, q.litres, q.field.method);
     const a = mins(farm.supply.from), end = a + windowMinutes(farm.supply), op = supplyDay(farm.supply, today, nowMin), now = Math.ceil(op.now / 15) * 15;
     const turn = notBefore > a && end - notBefore >= 60 ? notBefore : a; // a village turn with under an hour left is ignored
     const tomorrow = now > a && end - now < 60, day = tomorrow ? addDays(today, 1) : op.day, start = tomorrow ? turn : end - Math.max(turn, now) >= 60 ? Math.max(turn, now) : now;
     const slot = bestSlot(farm.supply, want.minutes, weather.hourly.filter((h) => h.date === day), start);
-    if (slot) { const litres = Math.min(q.litres, (flow * slot.minutes) / 60); run = { ...q, slot, day, tomorrow, fillsWindow: slot.minutes >= end - a - 15, litresToday: Math.round(litres), kwh: (slot.minutes / 60) * farm.pump.hp * KW_PER_HP }; }
+    if (slot) { const litres = Math.min(q.litres, (q.flow * slot.minutes) / 60); run = { ...q, slot, day, tomorrow, fillsWindow: slot.minutes >= end - a - 15, litresToday: Math.round(litres), kwh: (slot.minutes / 60) * farm.pump.hp * KW_PER_HP }; }
   }
-  return { fields, run, queue: queue.slice(1), flow, perDay };
+  return { fields, run, queue: queue.slice(1), flow: run ? run.flow : flowLph(farm.pump), perDay: flowLph(farm.pump) * hours };
 }
 export function dailyTasks(farm, plan, weather, today, nowHour, scans = []) {
   const T = [], from = `${today}T${String(nowHour).padStart(2, '0')}:00`;
@@ -55,6 +55,6 @@ export function dailyTasks(farm, plan, weather, today, nowHour, scans = []) {
   if (!last || last <= addDays(today, -7)) T.push({ id: 'scan', kind: 'scan' });
   const risk = diseaseWeather(weather.hourly.filter((h) => h.date >= addDays(today, -2) && h.date <= addDays(today, 2)));
   if (risk.level !== 'low') T.push({ id: 'risk', kind: 'disease', risk });
-  const sw = sprayWindow(weather.hourly, from); T.push({ id: 'spray', kind: sw ? 'spray' : 'noSpray', window: sw });
+  const sw = sprayWindow(weather.hourly.filter((h) => h.t > from), from); T.push({ id: 'spray', kind: sw ? 'spray' : 'noSpray', window: sw });
   return T;
 }

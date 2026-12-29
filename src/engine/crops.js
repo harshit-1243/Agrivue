@@ -24,8 +24,9 @@ export const SOILS = {
   sandy:     { name: 'Light sandy soil', hi: 'रेतीली मिट्टी', mr: 'हलकी वालुकामय माती', taw: 90 },
 };
 // Share of pumped water that ends up in the root zone (FAO Irrigation Water Management Training Manual 4, field application efficiency).
+// pressureM: extra pumping head the sprinklers or drip lines need, in metres.
 export const METHODS = {
-  flood:     { name: 'Flood / furrow', hi: 'बाढ़ सिंचाई', mr: 'पाटपाणी', eff: 0.6 },
-  sprinkler: { name: 'Sprinkler', hi: 'फव्वारा', mr: 'तुषार', eff: 0.75 },
-  drip:      { name: 'Drip', hi: 'ड्रिप', mr: 'ठिबक', eff: 0.9 },
+  flood:     { name: 'Flood / furrow', hi: 'बाढ़ सिंचाई', mr: 'पाटपाणी', eff: 0.6, pressureM: 0 },
+  sprinkler: { name: 'Sprinkler', hi: 'फव्वारा', mr: 'तुषार', eff: 0.75, pressureM: 25 },
+  drip:      { name: 'Drip', hi: 'ड्रिप', mr: 'ठिबक', eff: 0.9, pressureM: 12 },
 };
